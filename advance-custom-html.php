@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Advance Custom HTML
  * Description: Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting. 
- * Version: 2.1.2
+ * Version: 2.1.3
  * Author: bPlugins
  * Author URI: http://bplugins.com
  * License: GPLv3
@@ -19,11 +19,18 @@ if (!defined('ABSPATH')) {
 if (function_exists('achb_fs')) {
 	achb_fs()->set_basename( true, __FILE__ );
 } else {
-	define('ACHB_VERSION', '2.1.2');
+	define('ACHB_VERSION', '2.1.3');
 	define('ACHB_DIR_URL', plugin_dir_url(__FILE__));
 	define('ACHB_DIR_PATH', plugin_dir_path(__FILE__));
-	define('ACHB_HAS_FREE', 'advance-custom-html/advance-custom-html.php' === plugin_basename(__FILE__));
-	define('ACHB_HAS_PRO', 'advance-custom-html-pro/advance-custom-html.php' === plugin_basename(__FILE__));
+
+	$fsStartPath  = dirname(__FILE__) . '/vendor/freemius/start.php';
+	$bSDKInitPath = dirname(__FILE__) . '/vendor/freemius-lite/start.php';
+
+	$hasPro  = file_exists($fsStartPath) || ('advance-custom-html-pro/advance-custom-html.php' === plugin_basename(__FILE__));
+	$hasFree = !$hasPro && file_exists($bSDKInitPath);
+
+	define('ACHB_HAS_PRO', $hasPro);
+	define('ACHB_HAS_FREE', $hasFree);
 
 
 	if (!function_exists('achb_fs')) {
@@ -36,7 +43,7 @@ if (function_exists('achb_fs')) {
 
 				if (ACHB_HAS_PRO && file_exists($fsStartPath)) {
 					require_once $fsStartPath;
-				} else if (ACHB_HAS_FREE && file_exists($bSDKInitPath)) {
+				} else if (file_exists($bSDKInitPath)) {
 					require_once $bSDKInitPath;
 				}
 
@@ -73,14 +80,20 @@ if (function_exists('achb_fs')) {
 		if ( current_user_can( 'manage_options' ) ) {
 			$links[] = '<a href="' . esc_url( admin_url( 'tools.php?page=advanced-custom-html' ) ) . '" style="color:#FF7A00;font-weight:bold;">' . esc_html__( 'Help & Demos', 'advance-custom-html' ) . '</a>';
 
-			$expiry     = class_exists( '\ACHB\Admin\ACHB_PromoBanner' ) ? \ACHB\Admin\ACHB_PromoBanner::EXPIRATION_DATE : '2026-12-05 23:59:59';
-			$is_expired = time() > strtotime( $expiry );
-
-			$is_premium = ( defined( 'ACHB_HAS_PRO' ) && ACHB_HAS_PRO ) || ( function_exists( 'achbIsPremium' ) && achbIsPremium() ) || ( function_exists( 'achb_fs' ) && achb_fs()->can_use_premium_code() );
-
-			if ( ! $is_expired && ! $is_premium ) {
-				$bfcm_url = 'https://bplugins.com/products/advance-custom-html/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
-				$links[]  = '<a href="' . esc_url( $bfcm_url ) . '" target="_blank" rel="noopener noreferrer" style="color:#d63638;font-weight:bold;">' . esc_html__( 'Upgrade to Pro & Save 45% This Black Friday!', 'advance-custom-html' ) . '</a>';
+			// Black Friday: opens the in-admin sale page (includes/Deal.php) while the sale runs on a free site.
+			if ( class_exists( '\ACHB\Admin\Deal' ) && \ACHB\Admin\Deal::isActive() ) {
+				$links['bfcm-deal'] = sprintf(
+					'<a href="%s" style="%s">%s</a>',
+					esc_url( \ACHB\Admin\Deal::url() ),
+					'color: #dc2626; font-weight: 700;',
+					esc_html(
+						sprintf(
+							/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+							__( 'Get Pro Now and Save %s in this BFCM!', 'advance-custom-html' ),
+							\ACHB\Admin\Deal::offText()
+						)
+					)
+				);
 			}
 		}
 
@@ -89,6 +102,8 @@ if (function_exists('achb_fs')) {
 
 	// Black Friday / Cyber Monday Campaign Banner
 	if ( ACHB_HAS_FREE && ! ACHB_HAS_PRO ) {
+		// Black Friday sale page (bpl-tools DealPage). Holds the sale facts the campaign card and the plugins-page link read.
+		require_once ACHB_DIR_PATH . 'includes/Deal.php';
 		require_once ACHB_DIR_PATH . 'includes/BFCMCamping.php';
 	}
 

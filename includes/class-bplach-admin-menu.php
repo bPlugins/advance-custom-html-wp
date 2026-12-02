@@ -36,7 +36,8 @@ if (!class_exists('BPLACH_Admin_Menu')) {
     }
 
     public function bplach_admin_enqueue_scripts($hook) {
-      if ('tools_page_advanced-custom-html' === $hook) {
+      // The help page, and the Black Friday sale page (includes/Deal.php) while a sale runs.
+      if ('tools_page_advanced-custom-html' === $hook || 'tools_page_advanced-custom-html-deal' === $hook) {
         wp_enqueue_style('achb-admin-help', ACHB_DIR_URL . 'build/admin-dashboard.css', [], ACHB_VERSION);
 
         if (file_exists(ACHB_DIR_PATH . 'build/admin-dashboard.asset.php')) {

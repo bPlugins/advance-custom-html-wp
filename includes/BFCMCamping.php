@@ -10,7 +10,7 @@ if ( ! class_exists( __NAMESPACE__ . '\ACHB_PromoBanner' ) ) {
         const environment     = 'production'; // 'development' or 'production'
         const ENVIRONMENT     = self::environment;
         const DISMISSED_KEY   = 'achb_promo_banner_dismissed_permanent';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
+        const EXPIRATION_DATE = '2026-12-07 23:59:59'; // Fallback only: the sale facts live in Deal (includes/Deal.php).
 
         /** Target landing URL */
         const COUPON_URL      = 'https://bplugins.com/products/advance-custom-html/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
@@ -54,6 +54,10 @@ if ( ! class_exists( __NAMESPACE__ . '\ACHB_PromoBanner' ) ) {
          */
         public function render_admin_notices(): void {
             if ( isset( $_GET['page'] ) && in_array( $_GET['page'], [ 'advanced-custom-html', 'advance-custom-html' ], true ) ) {
+                return;
+            }
+            // Never on the sale page itself: it is the page the card points to.
+            if ( class_exists( __NAMESPACE__ . '\Deal' ) && isset( $_GET['page'] ) && Deal::SLUG === $_GET['page'] ) {
                 return;
             }
             $this->render();
@@ -110,6 +114,10 @@ if ( ! class_exists( __NAMESPACE__ . '\ACHB_PromoBanner' ) ) {
          * Check if current date is past December 5, 2026
          */
         private function is_expired(): bool {
+            // The sale facts live in Deal (includes/Deal.php); it also hides the card on Pro sites.
+            if ( class_exists( __NAMESPACE__ . '\Deal' ) ) {
+                return ! Deal::isActive();
+            }
             $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
             $current_time     = time();
             return ( $current_time > $expiry_timestamp );
@@ -449,7 +457,9 @@ if ( ! class_exists( __NAMESPACE__ . '\ACHB_PromoBanner' ) ) {
 
             $this->enqueue_styles();
 
-            $coupon_url = esc_url( self::COUPON_URL );
+            // The card opens the in-admin sale page (same tab); the pricing page is the fallback.
+            $has_deal   = class_exists( __NAMESPACE__ . '\Deal' );
+            $coupon_url = esc_url( $has_deal ? Deal::url() : self::COUPON_URL );
             $icon_url   = esc_url( 'https://ps.w.org/advance-custom-html/assets/icon-128x128.png' );
             ?>
             <div id="achb-campaign-card">
@@ -485,7 +495,7 @@ if ( ! class_exists( __NAMESPACE__ . '\ACHB_PromoBanner' ) ) {
 
                 <!-- Right Action Zone: Single CTA Button -->
                 <div class="achb-action-zone">
-                    <a href="<?php echo $coupon_url; ?>" target="_blank" rel="noopener noreferrer" class="achb-action-link">
+                    <a href="<?php echo $coupon_url; ?>"<?php echo $has_deal ? '' : ' target="_blank" rel="noopener noreferrer"'; ?> class="achb-action-link">
                         <?php esc_html_e( 'Unlock PRO Features →', 'advance-custom-html' ); ?>
                     </a>
                 </div>

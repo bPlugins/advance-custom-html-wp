@@ -4,7 +4,7 @@ Donate link: https://gum.co/wpdonate/
 Tags: block, code, custom HTML, code snippet, embed code
 Requires at least: 6.6+
 Tested up to: 7.0
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 Requires PHP: 7.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -135,6 +135,17 @@ The [**Pro version**](https://bplugins.com/products/advance-custom-html/#pricing
 [**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
 
 
+### Enjoying Advance Custom HTLM Block?
+
+Your support helps us improve and bring more useful blocks to the WordPress community!
+
+👥 **[Join Our Facebook Community](https://www.facebook.com/groups/wordpress.gutenberg.block.community)**  
+Connect with other users, share ideas, and get help.
+
+⭐ **[Rate Advance Custom HTLM on WordPress.org](https://wordpress.org/support/plugin/advance-custom-html/reviews/#new-post)**  
+Enjoying the plugin? Leave us a review. Your feedback means a lot!
+
+
 == Installation ==
 
 = From Gutenberg Editor: =
@@ -215,6 +226,10 @@ Please report security bugs found in the source code of the Advance Custom HTML 
 
 
 == Changelog ==
+
+= 2.1.3 - 2 December 2026 =
+* **New:** Black Friday deal page under Tools (free sites only, while the sale runs) with live sale prices, a countdown and checkout with the coupon applied.
+* **Update:** The dashboard offer card and the Plugins-page link now open the deal page; the sale runs until 7 December 2026.
 
 = 2.1.2 - 17 November 2026 =
 * Added: Black Friday & Cyber Monday seasonal campaign banner with special upgrade offers.

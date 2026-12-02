@@ -1,3 +1,5 @@
+import { __, sprintf } from '@wordpress/i18n';
+
 const slug = 'advance-custom-html';
 
 export const dashboardInfo = (info) => {
@@ -36,6 +38,14 @@ export const dashboardInfo = (info) => {
     },
     licenseActiveNonce,
     changelogs: [
+      {
+        version: "2.1.3 - 2 December 2026",
+        type: 'new',
+        list: [
+          "New: Black Friday deal page under Tools (free sites only, while the sale runs) with live sale prices, a countdown and checkout with the coupon applied.",
+          "Update: The dashboard offer card and the Plugins-page link now open the deal page; the sale runs until 7 December 2026."
+        ],
+      },
       {
         version: "2.1.2 - 17 November 2026",
         type: 'new',
@@ -206,3 +216,53 @@ export const welcomeInfo = (adminUrl) => ({
     ]
   }
 });
+
+// Sale page (the "Black Friday" submenu, bpl-tools DealPage). Dates, discount and coupon come from PHP (ACHB\Admin\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo(info);
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'Advance Custom HTML',
+    version,
+    media: { logo: media.logo },
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'advance-custom-html'),
+      licenses: [1, 3, null],
+      featured: 'unlimited',
+      // Advance Custom HTML Pro is sold as lifetime licences only
+      cycles: ['lifetime'],
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 40+ editor themes, syntax modes for HTML, CSS, JS, PHP and Python, and full control over how your code snippets look.', 'advance-custom-html')
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        items: [
+          { title: __('40+ Editor Themes', 'advance-custom-html'), description: __('Dark, light and colourful themes for every snippet', 'advance-custom-html') },
+          { title: __('Syntax Mode per Snippet', 'advance-custom-html'), description: __('HTML, CSS, JS, PHP, Python and more', 'advance-custom-html') },
+          { title: __('Copy Button', 'advance-custom-html'), description: __('A customizable Copy to Clipboard button', 'advance-custom-html') },
+          { title: __('Code Folding & Active Line', 'advance-custom-html'), description: __('Fold gutter and highlight of the active line', 'advance-custom-html') },
+          { title: __('Editor Size & Layout', 'advance-custom-html'), description: __('Tab size, line wrapping, editor height and width', 'advance-custom-html') },
+          { title: __('Clean Display Options', 'advance-custom-html'), description: __('Hide headings, labels or line numbers', 'advance-custom-html') }
+        ]
+      },
+      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'advance-custom-html'),
+        endDate
+      )
+    }
+  };
+};
