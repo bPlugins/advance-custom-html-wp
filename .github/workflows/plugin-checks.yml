@@ -1,0 +1,84 @@
+# WordPress.org checks on every push and pull request.
+#
+# build/ is committed, so no build step is needed (building needs ../bpl-tools next to the plugin;
+# see "Source Code" in readme.txt). Plugin Check runs on the WordPress.org folder: the same files
+# bin/plugin-zip.js ships.
+
+name: Plugin checks
+
+on:
+  push:
+    branches: [ main, development, '2.*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plugin-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-lint:
+    name: PHP syntax (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 7.2 = "Requires PHP" in the plugin header; 8.3 = a current release.
+        php: [ '7.2', '8.3' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: php -l on every PHP file
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" > /dev/null || status=1
+          done < <(find . -name '*.php' -not -path './node_modules/*' -print0)
+          exit $status
+
+  php-compatibility:
+    name: PHPCompatibilityWP (PHP 7.2+)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+      - name: Install PHPCS and PHPCompatibilityWP
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress \
+            squizlabs/php_codesniffer:"^3.10" \
+            phpcompatibility/phpcompatibility-wp:"*" \
+            dealerdirect/phpcodesniffer-composer-installer:"^1.0"
+      - name: Run PHPCS
+        run: |
+          "$(composer global config bin-dir --absolute --quiet)/phpcs" \
+            --standard=PHPCompatibilityWP --runtime-set testVersion 7.2- \
+            --runtime-set ignore_warnings_on_exit 1 \
+            --extensions=php --ignore=node_modules/* -p -s .
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the WordPress.org folder
+        run: |
+          mkdir -p "$RUNNER_TEMP/wporg/advance-custom-html"
+          cp -r advance-custom-html.php readme.txt build includes languages vendor "$RUNNER_TEMP/wporg/advance-custom-html/"
+          find "$RUNNER_TEMP/wporg/advance-custom-html" -name .DS_Store -delete
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: ${{ runner.temp }}/wporg/advance-custom-html
+          slug: advance-custom-html
