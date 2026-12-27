@@ -16,8 +16,7 @@ module.exports = {
 	],
 	globals: {
 		wp: 'readonly',
-		jQuery: 'readonly',
-		achbPremiumData: 'readonly'
+		jQuery: 'readonly'
 	},
 	parserOptions: {
 		ecmaFeatures: {
