@@ -1,29 +1,22 @@
-import { __, sprintf } from '@wordpress/i18n';
+import icon from '../images/icon-128x128.png';
+import thumbnail from '../images/advance-custom-html.png';
 
 const slug = 'advance-custom-html';
 
 export const dashboardInfo = (info) => {
-  const { version, isPremium, hasPro, adminUrl = '', licenseActiveNonce } = info;
-
-  const proSuffix = isPremium ? ' Pro' : '';
+  const { version, adminUrl = '' } = info;
 
   return {
-    name: `Advance Custom HTML${proSuffix}`,
-    displayName: `Advance Custom HTML${proSuffix} -  Display Code Snippets with Syntax Highlighter`,
-    description: "Advance Custom HTML lets you embed and display code snippets (HTML, CSS, JavaScript, PHP, Python, etc.) in WordPress posts, pages, or widgets. It features a live preview, syntax highlighting, and a customizable front-end editor with draggable panels and themes—perfect for tutorials, documentation, and technical content.",
+    name: 'Advance Custom HTML',
+    displayName: 'Advance Custom HTML - Add HTML, CSS and JavaScript with Live Preview',
+    description: "Advance Custom HTML lets you add your own HTML, CSS and JavaScript to WordPress posts and pages. The code editor in the block has syntax highlighting, themes and a live preview with a draggable panel.",
     slug,
     version,
-    isPremium,
-    hasPro,
     adminUrl,
     displayOurPlugins: true,
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-      // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
-      // video: 'https://www.youtube.com/watch?v=milYZrqLJsE',
-      // isYoutube: true
+      logo: icon,
+      thumbnail,
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
@@ -36,8 +29,23 @@ export const dashboardInfo = (info) => {
       plan_id: 28164,
       public_key: 'pk_e99f567863d84a62f963ac66aeb42',
     },
-    licenseActiveNonce,
     changelogs: [
+      {
+        version: "2.1.4 - 27 December 2026",
+        type: 'update',
+        list: [
+          "Remove: The Black Friday deal page, the offer card and the Plugins-page deal link (the sale has ended).",
+          "Update: Corrected the free and Pro feature lists.",
+          "Update: Tested with WordPress 7.2.",
+          "Update: This page ships its plans, prices and pictures, so it loads nothing from other sites.",
+          "Update: The editor styles now affect only this block and its settings.",
+          "Update: Pages with the block load less JavaScript: an unused script and React are gone.",
+          "Fix: Style values are checked before they are printed in the editor.",
+          "Fix: When both the free and Pro versions are active, Pro runs and your blocks stay on the page.",
+          "Fix: Deleting the Pro version no longer stops with an error or switches the free version off.",
+          "Fix: PHP warning after skipping the opt-in."
+        ],
+      },
       {
         version: "2.1.3 - 2 December 2026",
         type: 'new',
@@ -65,8 +73,8 @@ export const dashboardInfo = (info) => {
         type: 'new',
         list: [
           "New: Reorganized block settings with custom panel iconography.",
-          "Update: Unlocked Word Wrap, Line Numbers, Title Bar, and Copy Button for free users.",
-          "Update: Unlocked HTML, CSS, JavaScript syntaxes and basic editor color themes.",
+          "Update: Added Word Wrap, Line Numbers, Title Bar, and Copy Button to the free version.",
+          "Update: Added HTML, CSS, JavaScript syntaxes and basic editor color themes to the free version.",
           "Fix: Resolved icon layout and coloring style alignment conflicts in block sidebar."
         ],
       },
@@ -96,23 +104,16 @@ export const dashboardInfo = (info) => {
         list: ["Update Modern Dashboard and Fixed Issues"],
       },
     ],
+    // Keep in step with bin/product-data.js.
     proFeatures: [
+      "Show the code to visitors with syntax highlighting",
       "40+ editor themes",
-      "Tab size, line wrapping, editor height / width",
-      "Syntax mode per snippet: HTML, CSS, JS, PHP, Python, and more",
-      "Copy button, Fold gutter, Highlight active line, etc",
-      "Customize the Copy to Clipboard button",
-      "Hide Headings or Labels",
-      "Hide or Show Line numbers",
-      "Enable or Disable Wrap",
-      "Customize Code Editor / Snippet",
-      "Fold Gutter to collapse code blocks",
-      "Highlight Active Line"
+      "More languages: PHP, Python, Java, SQL and JSON",
+      "Copy button type, text and position",
+      "Tab size, Fold gutter, Highlight active line and code suggestion settings",
+      "Editor height and width",
+      "Run the code in a sandbox iframe with its own size"
     ],
-    // startButton: {
-    //   label: 'Start Now',
-    //   url: `wp-admin/post-new.php?post_type=apb`
-    // }
   }
 }
 
@@ -130,7 +131,7 @@ export const demoInfo = {
     {
       icon: "",
       title: "Code Snippets like GitHub",
-      description: "Display code snippets in GitHub(Dark) theme",
+      description: "Display code snippets in GitHub(Dark) theme (Pro)",
       type: "iframe",
       url: "https://bblockswp.com/demo/display-code-snippets-in-githubdark/",
     },
@@ -160,7 +161,6 @@ export const demoInfo = {
 }
 
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
   pluginId: 16894,
   planId: 28164,
   licenses: [
@@ -186,7 +186,7 @@ export const gutenbergTabIcon = (
 );
 
 export const welcomeInfo = (adminUrl) => ({
-  keywords: ['Gutenberg Block', 'Code Snippets', 'Live Preview', 'Syntax Highlighting', 'Custom Themes', 'Front-end Editor'],
+  keywords: ['Gutenberg Block', 'HTML, CSS & JavaScript', 'Live Preview', 'Syntax Highlighting', 'Custom Themes', 'Draggable Preview'],
   keywordsLabel: 'Features',
   gettingStarted: {
     tabs: [
@@ -204,7 +204,7 @@ export const welcomeInfo = (adminUrl) => ({
           {
             num: 2,
             title: 'Add Your Code',
-            body: 'Write or paste your custom HTML, CSS, JavaScript, PHP, or other code snippets directly into the editor block.'
+            body: 'Write or paste your custom HTML, CSS and JavaScript directly into the editor block.'
           },
           {
             num: 3,
@@ -216,53 +216,3 @@ export const welcomeInfo = (adminUrl) => ({
     ]
   }
 });
-
-// Sale page (the "Black Friday" submenu, bpl-tools DealPage). Dates, discount and coupon come from PHP (ACHB\Admin\Deal).
-export const dealPageInfo = (info) => {
-  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-  const { media, freemius } = dashboardInfo(info);
-  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-  return {
-    name: 'Advance Custom HTML',
-    version,
-    media: { logo: media.logo },
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: __('Black Friday · Cyber Monday', 'advance-custom-html'),
-      licenses: [1, 3, null],
-      featured: 'unlimited',
-      // Advance Custom HTML Pro is sold as lifetime licences only
-      cycles: ['lifetime'],
-      hero: {
-        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 40+ editor themes, syntax modes for HTML, CSS, JS, PHP and Python, and full control over how your code snippets look.', 'advance-custom-html')
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: 'lifetime',
-        items: [
-          { title: __('40+ Editor Themes', 'advance-custom-html'), description: __('Dark, light and colourful themes for every snippet', 'advance-custom-html') },
-          { title: __('Syntax Mode per Snippet', 'advance-custom-html'), description: __('HTML, CSS, JS, PHP, Python and more', 'advance-custom-html') },
-          { title: __('Copy Button', 'advance-custom-html'), description: __('A customizable Copy to Clipboard button', 'advance-custom-html') },
-          { title: __('Code Folding & Active Line', 'advance-custom-html'), description: __('Fold gutter and highlight of the active line', 'advance-custom-html') },
-          { title: __('Editor Size & Layout', 'advance-custom-html'), description: __('Tab size, line wrapping, editor height and width', 'advance-custom-html') },
-          { title: __('Clean Display Options', 'advance-custom-html'), description: __('Hide headings, labels or line numbers', 'advance-custom-html') }
-        ]
-      },
-      pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-      supportUrl: 'https://bplugins.com/support/',
-      dashboardUrl,
-      terms: sprintf(
-        /* translators: %s: Last day of the sale. */
-        __('Sale ends %s. Prices are in USD.', 'advance-custom-html'),
-        endDate
-      )
-    }
-  };
-};

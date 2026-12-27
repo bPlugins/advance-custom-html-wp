@@ -6,7 +6,7 @@ import CodeMirror, { EditorView } from "@uiw/react-codemirror";
 
 import { __ } from "@wordpress/i18n";
 import Settings from "./Components/Backend/Settings/Settings";
-import Styles from "./Components/Common/Styles";
+import Styles, { cssId } from "./Components/Common/Styles";
 import { themeMap } from "./utils/functions";
 
 import {
@@ -17,7 +17,7 @@ import {
 import { ToolbarButton, ToolbarGroup } from "@wordpress/components";
 import { useEffect, useRef, useState } from "react";
 import Draggable from "react-draggable";
-import { GiCheckMark, IoCopyOutline } from "./utils/icons";
+import { CheckMark, IoCopyOutline } from "./utils/icons";
 
 // Map selected language to its CodeMirror extension
 const languageExtensionsMap = {
@@ -49,6 +49,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
   const [copied, setCopied] = useState(false);
   const [deltaPosition, setDeltaPosition] = useState({ x: 100, y: 50 });
   const editorViewRef = useRef(null);
+  const previewRef = useRef(null);
 
   useEffect(() => {
     clientId && setAttributes({ uniqueId: `ch${clientId.substring(0, 8)}` });
@@ -94,12 +95,13 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
       <div
         {...useBlockProps({ draggable: false })}
-        id={`main-wrapper-${uniqueId}`}
+        id={`achb-wrapper-${cssId(uniqueId)}`}
       >
         {mode === "preview_html" && (
-          <Draggable onDrag={handleDrag} position={deltaPosition}>
+          <Draggable nodeRef={previewRef} onDrag={handleDrag} position={deltaPosition}>
             <div
-              className={mode}
+              ref={previewRef}
+              className="achb-preview-html"
               dangerouslySetInnerHTML={{ __html: HTML }}
             ></div>
           </Draggable>
@@ -107,7 +109,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
         {(mode === "html" || mode === "preview_html") && (
           <>
-            <div className="heading">
+            <div className="achb-heading">
               <RichText
                 tagName="p"
                 placeholder="Write Headline"
@@ -121,16 +123,16 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
               {copyBtnType == "text" ? (
                 <button
-                  className={`copy-btn ${copied ? "copied" : ""}`}
+                  className={`achb-copy-btn ${copied ? "copied" : ""}`}
                   onClick={handleCopyClick}
                   style={{ zIndex: 5999 }}
                 >
                   {copied ? textAfterCopied : copyBtnText}
                 </button>
               ) : (
-                <div onClick={handleCopyClick} className="copy-btn-icon">
+                <div onClick={handleCopyClick} className="achb-copy-btn-icon">
                   {copied ? (
-                    <GiCheckMark />
+                    <CheckMark />
                   ) : (
                     <IoCopyOutline title="Copy Code" />
                   )}
@@ -139,7 +141,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
             </div>
 
             <CodeMirror
-              className="code-editor"
+              className="achb-code-editor"
               value={HTML}
               height={height}
               extensions={extensions}
@@ -163,7 +165,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
         {mode === "preview" && (
           <div
-            className={mode}
+            className="achb-preview"
             dangerouslySetInnerHTML={{ __html: HTML }}
           ></div>
         )}

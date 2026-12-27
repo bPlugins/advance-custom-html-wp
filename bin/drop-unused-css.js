@@ -1,0 +1,159 @@
+/**
+ * drop-unused-css.js — webpack plugin used by webpack.config.js.
+ *
+ * Two stylesheets of this plugin include shared bpl-tools styles (checked out next to this plugin;
+ * never edited). After webpack has written and minified them, this plugin
+ *
+ * 1. removes the rules for component variants this plugin never renders (`selectors`, `keyframes`);
+ * 2. ties the few general rules to this plugin's own panels and block (`scope`), so they can't touch
+ *    the rest of the editor. The added part sits in :where(), which has no specificity: the rules win
+ *    and lose against other CSS exactly as before.
+ *
+ * Nothing else changes (the remaining CSS keeps its order and formatting).
+ *
+ * Every pattern names a class that the matching JavaScript never outputs. When bpl-tools is updated,
+ * run `node bin/drop-unused-css.js --check` after a build: it prints any listed class that the built JS
+ * uses again (it must print "ok").
+ *
+ * postcss comes with @wordpress/scripts (no extra dependency).
+ */
+const postcss = require("postcss");
+
+const PANELS = ":where(.bPlTabPanel,.bPlPanelBody,.bPlDropdownPopover)";
+const BLOCK = '[data-type="bplugins/custom-html"]';
+
+const RULES = {
+  // Block editor (build/block/index.js).
+  "block/index.css": {
+    selectors: [
+      /^\.(gap\d+|m[lr]\d+|mt(?!(5|10|20)$)\d+|mb(?!5$)\d+)$/, // Spacing helpers; used: mt5, mt10, mt20, mb5.
+      /\.bPlBlockIcon\b/, // The block has its own icon.
+      /\.bPlNowEditing\b/,
+      /\.bPlInspectorInfo\b/,
+      /\.bPlCustomPopover(Wrapper|Children)\b/,
+      /\.bPlColorPopover\b/,
+      /\.bPlDropdownPopover \.bPlTypoFontNote\b/, // Hidden in src/block/editor.css.
+      /\.bPlNotice\.(info|success|warning|danger)\b/, // Every notice is status "premium".
+      /\.(addItem|bplItemTitle|itemAction|helpTooltip|helpItem|rateUs)\b/, // Repeater items and help panels.
+      /\.components-datetime\b/, // No date settings.
+      /\.flex[1-6]\b/,
+    ],
+    keyframes: [],
+    scope: [
+      [/^\.(mt5|mt10|mt20|mb5)$/, (s) => `${PANELS} ${s}`],
+      [/^\.components-button\.has-icon \.dashicon$/, (s) => `${PANELS} ${s}`],
+      [/^\.edit-post-visual-editor \.editor-styles-wrapper$/, (s) => `${s}:where(:has(${BLOCK}))`],
+      [/^\.(block-editor-block-list__block|wp-block)\[data-align=['"]?full['"]?\]$/, (s) => `${s}:where(${BLOCK},:has(>${BLOCK}))`],
+    ],
+    tokens: ["bPlBlockIcon", "bPlNowEditing", "bPlInspectorInfo", "bPlCustomPopover", "bPlColorPopover", 'status:"info"', 'status:"success"', 'status:"warning"', 'status:"danger"', "addItem", "bplItemTitle", "itemAction", "helpTooltip", "helpItem", "rateUs"],
+  },
+  // Help & Demos page (build/admin-dashboard.js).
+  "admin-dashboard.css": {
+    selectors: [
+      /\.bPlVideoModal\w*/, // No video.
+      /\.closeModal\b/,
+      /\.pricingLicenseSwitcher\b/, // One plan only.
+      /\.pricingLicenseBtn\b/,
+      /\.pricingMultiPlanFeatures\b/,
+      /\.pricingFeatureCheck\b/,
+      /\.bPlDashboardPricingLoading\b/, // The plans are shipped with the plugin, so nothing loads.
+      /\.pricingLoadingSpinner\b/,
+      /\.bPlDashboardFeatureCompareLoading\b/,
+      /\.fcSpinner\b/,
+      /\.bPlDashboardDemosGallery\b/, // Demos are a list, not a gallery.
+      /\.bPlDashboardDemos[^,{]*\.actions\b/,
+      /\.bPlDashboardButtons\b/,
+      /\.bPlDashboardContainer\b/,
+      /\.planBadge\.isPro\b/,
+      /\.bPlButton[^\s,]*\.variant-(secondary|danger)\b/, // Every button is primary.
+      /\.bPlButton[^\s,]*\.(white|outline)\b/,
+      /\.bPlButton[^\s,]*\.size-\w+/,
+    ],
+    keyframes: ["bPlVideoFadeIn", "bPlVideoPop", "bplPricingSpin", "bplFeatureCompareSpin"],
+    scope: [],
+    tokens: ["bPlVideoModal", "closeModal", "pricingLicenseSwitcher", "pricingLicenseBtn", "pricingMultiPlanFeatures", "pricingFeatureCheck", "bPlDashboardPricingLoading", "pricingLoadingSpinner", "bPlDashboardFeatureCompareLoading", "fcSpinner", "bPlDashboardDemosGallery", '"actions"', "bPlDashboardButtons", "bPlDashboardContainer", "planBadge isPro", 'variant:"', 'size:"', '"white"', '"outline"'],
+  },
+};
+
+function clean(css, { selectors, keyframes, scope }) {
+  const root = postcss.parse(css);
+  const removed = [];
+
+  root.walkAtRules(/keyframes$/i, (at) => {
+    if (keyframes.includes(at.params.trim())) {
+      removed.push(`@keyframes ${at.params}`);
+      at.remove();
+    }
+  });
+
+  root.walkRules((rule) => {
+    if ("atrule" === rule.parent?.type && /keyframes$/i.test(rule.parent.name)) {
+      return;
+    }
+    const keep = rule.selectors.filter((s) => !selectors.some((re) => re.test(s)));
+    removed.push(...rule.selectors.filter((s) => !keep.includes(s)));
+    if (!keep.length) {
+      rule.remove();
+      return;
+    }
+    const next = keep.map((s) => scope.find(([re]) => re.test(s))?.[1](s) ?? s);
+    if (next.join() !== rule.selectors.join()) {
+      rule.selector = next.join(",");
+    }
+  });
+
+  let again = true;
+  while (again) {
+    again = false;
+    root.walkAtRules((at) => {
+      if (at.nodes && 0 === at.nodes.length) {
+        at.remove();
+        again = true;
+      }
+    });
+  }
+
+  return { css: root.toString(), removed };
+}
+
+class DropUnusedCss {
+  apply(compiler) {
+    const { Compilation, sources } = compiler.webpack;
+    compiler.hooks.thisCompilation.tap("DropUnusedCss", (compilation) => {
+      compilation.hooks.processAssets.tap(
+        // After CSS minification (OPTIMIZE_SIZE).
+        { name: "DropUnusedCss", stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE_SIZE + 50 },
+        (assets) => {
+          Object.keys(RULES).forEach((file) => {
+            if (assets[file]) {
+              const { css } = clean(assets[file].source().toString(), RULES[file]);
+              compilation.updateAsset(file, new sources.RawSource(css));
+            }
+          });
+        }
+      );
+    });
+  }
+}
+
+module.exports = DropUnusedCss;
+module.exports.clean = clean;
+module.exports.RULES = RULES;
+
+// node bin/drop-unused-css.js --check : every listed class must still be absent from the built JS.
+if (require.main === module && process.argv.includes("--check")) {
+  const fs = require("fs");
+  const path = require("path");
+  let bad = 0;
+  Object.entries(RULES).forEach(([file, { tokens }]) => {
+    const js = fs.readFileSync(path.join(__dirname, "..", "build", file.replace(/\.css$/, ".js")), "utf8");
+    tokens
+      .filter((t) => js.includes(t))
+      .forEach((t) => {
+        console.log(`${file}: "${t}" is used in the JS; review the list`);
+        bad++;
+      });
+  });
+  console.log(bad ? `${bad} problem(s)` : "ok");
+  process.exit(bad ? 1 : 0);
+}

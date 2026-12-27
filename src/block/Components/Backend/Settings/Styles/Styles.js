@@ -60,7 +60,7 @@ const Styles = ({ attributes, setAttributes }) => {
 
   const colors = [
     { name: "White", color: "#ffffff" },
-    { name: "Black", color: "#00000" },
+    { name: "Black", color: "#000000" },
     { name: "Sky Blue", color: "#bbccfc" },
   ];
 

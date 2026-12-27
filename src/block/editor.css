@@ -1,4 +1,4 @@
-.preview_html {
+.achb-preview-html {
   background: rgb(255, 255, 255);
   padding: 15px;
   border: 2px solid rgb(221, 221, 221);
@@ -26,4 +26,8 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   display: inline-block;
+}
+/* The font settings offer the fonts by name only; this plugin has no Google Fonts setting to point to. */
+.bPlTypoFontNote {
+  display: none;
 }

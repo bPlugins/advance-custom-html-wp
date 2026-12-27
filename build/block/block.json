@@ -2,8 +2,8 @@
   "apiVersion": 3,
   "name": "bplugins/custom-html",
   "title": "Advance Custom HTML",
-  "version": "2.1.2",
-  "description": "Write, style, and display custom code snippets with a live preview and syntax highlighting.",
+  "version": "2.1.4",
+  "description": "Write custom HTML, CSS and JavaScript with a live preview, editor themes and syntax highlighting.",
   "category": "widgets",
   "keywords": [
     "custom html",
@@ -117,20 +117,10 @@
   },
   "example": {
     "attributes": {
-      "preview": true,
       "HTML": "<h3>write code on advanced code editor</h3>"
     }
   },
-  "editorScript": [
-    "file:./index.js",
-    "wp-api"
-  ],
+  "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
-  "style": "file:./view.css",
-  "render": "file:./render.php",
-  "viewScript": [
-    "file:./view.js",
-    "react",
-    "react-dom"
-  ]
+  "render": "file:./render.php"
 }
