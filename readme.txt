@@ -1,6 +1,6 @@
 === Advance Custom HTML - Add HTML, CSS and JavaScript with Live Preview ===
 Contributors: bplugins, abuhayat, freemius, sojibislam9878
-Donate link: https://gum.co/wpdonate/
+Donate link: https://bplugins.gumroad.com/l/wpdonate
 Tags: block, code, custom HTML, code snippet, embed code
 Requires at least: 6.6
 Tested up to: 7.2
@@ -166,7 +166,7 @@ The build is written to the `build` folder.
 All are included in the compiled files and have the MIT license. The exact versions are in `package-lock.json`.
 
 * CodeMirror 6, with its Lezer parsers: the code editor in the block. https://github.com/codemirror/dev
-* React CodeMirror 4.25.15 and its Basic and Eclipse themes: connects CodeMirror to the block editor. https://github.com/uiwjs/react-codemirror
+* React CodeMirror 4.25.16 and its Basic and Eclipse themes: connects CodeMirror to the block editor. https://github.com/uiwjs/react-codemirror
 * React Draggable 5.0.0: the movable preview. https://github.com/react-grid-layout/react-draggable
 * Immer 11.2.26: updates the block's settings. https://github.com/immerjs/immer
 * React Router 7.18.8: the tabs on the Help & Demos page. https://github.com/remix-run/react-router
@@ -277,7 +277,7 @@ Please report security bugs found in the source code of the Advance Custom HTML 
 
 == Changelog ==
 
-= 2.1.4 - 27 December 2026 =
+= 2.1.4 - 28 December 2026 =
 * **Remove:** The Black Friday deal page, the offer card and the Plugins-page deal link (the sale has ended).
 * **Update:** Corrected the free and Pro feature lists, and added the Source Code and External services sections.
 * **Update:** Tested with WordPress 7.2.

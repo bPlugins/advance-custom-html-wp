@@ -38,6 +38,7 @@
  * - keeps set_basename(): installed Pro copies call it. When Pro is activated, the free plugin switches
  *   itself off, as before 2.1.4. It no longer switches Pro off;
  * - removes the class_exists() / function_exists() checks around the SDK's own code;
+ * - saves only the id, name and email from the server's reply after the opt-in, each one sanitized;
  * - replaces the uninstall callback the old copy stored ('FSActivate', a class that no longer exists),
  *   which would end in a fatal error when the plugin is deleted.
  *
@@ -372,6 +373,37 @@ try {
 		);
 	}
 	sub( 'start', /^\/\/ Outside the class check: [^\n]*\n/m, '', 'class check comment' );
+
+	// 4j. The server's reply with the new account is cleaned before it is saved.
+	sub( 'admin', /\(array\) \$api->fs_api\(''\), \$site\)/, () => "$this->clean_user((array) $api->fs_api('')), $site)", 'account reply' );
+	sub(
+		'admin',
+		/\tpublic function accounts\(\?int \$uid = null/,
+		( m ) =>
+			"\t/**\n" +
+			"\t * Keeps only the account's id, name and email from the server's reply, each one sanitized.\n" +
+			"\t */\n" +
+			"\tprivate function clean_user(array $reply): array\n" +
+			"\t{\n" +
+			"\t\t$raw = isset($reply['data']) && (is_object($reply['data']) || is_array($reply['data'])) ? (array) $reply['data'] : $reply;\n" +
+			"\t\t$user = [];\n" +
+			"\t\tif (isset($raw['id']) && is_scalar($raw['id'])) {\n" +
+			"\t\t\t$user['id'] = absint($raw['id']);\n" +
+			"\t\t}\n" +
+			"\t\tif (isset($raw['email']) && is_scalar($raw['email'])) {\n" +
+			"\t\t\t$user['email'] = sanitize_email((string) $raw['email']);\n" +
+			"\t\t}\n" +
+			"\t\tforeach (['first', 'last'] as $key) {\n" +
+			"\t\t\tif (isset($raw[$key]) && is_scalar($raw[$key])) {\n" +
+			"\t\t\t\t$user[$key] = sanitize_text_field((string) $raw[$key]);\n" +
+			"\t\t\t}\n" +
+			"\t\t}\n" +
+			"\t\treturn $user;\n" +
+			"\t}\n" +
+			"\n" +
+			m,
+		'clean_user()'
+	);
 
 	// 5. Nothing shared may be left.
 	const left = [

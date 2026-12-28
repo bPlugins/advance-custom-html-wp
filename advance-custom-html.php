@@ -4,7 +4,7 @@
  * Description: Add custom HTML, CSS and JavaScript to your pages with a code editor block that has live preview and syntax highlighting.
  * Version: 2.1.4
  * Author: bPlugins
- * Author URI: http://bplugins.com
+ * Author URI: https://bplugins.com/
  * Requires at least: 6.6
  * Requires PHP: 7.2
  * License: GPLv3 or later
