@@ -6,7 +6,7 @@ import Demos from '../../../../bpl-tools/Admin/Demos';
 // bin/product-data.js): the page requests nothing from our servers.
 import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
 import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
+import OurPlugins from './OurPlugins';
 
 import Layout from './Layout';
 import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';

@@ -49,7 +49,7 @@ const DisplayBehavior = ({ attributes, setAttributes }) => {
       />
 
       <Notice status="premium" isIcon={true}>
-        {__("Show code to visitors, run code inside a safe sandbox (iframe), customize the copy button text, and set a custom copy button position—available exclusively in Premium.", "advance-custom-html")}
+        {__("Show code to visitors, run code inside a sandbox (iframe), customize the copy button text, and set a custom copy button position—available exclusively in Premium.", "advance-custom-html")}
       </Notice>
     </PanelBody>
   );

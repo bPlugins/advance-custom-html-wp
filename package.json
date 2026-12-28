@@ -1,6 +1,6 @@
 {
   "name": "advanced-custom-html",
-  "version": "2.1.4",
+  "version": "2.1.5",
   "description": "Add custom HTML, CSS and JavaScript to your pages with a code editor block that has live preview and syntax highlighting.",
   "author": "bPlugins",
   "license": "GPL-3.0-or-later",
@@ -20,10 +20,8 @@
     "zip": "node bin/plugin-zip.js",
     "test:e2e": "wp-scripts test-e2e",
     "test:unit": "wp-scripts test-unit-js",
-    "i18n-pot": "wp i18n make-pot . languages/advance-custom-html.pot --exclude=\"src,bin,node_modules\" && cp ./languages/advance-custom-html.pot ./languages/advance-custom-html-en_US.po",
-    "i18n-json": "wp i18n make-json languages/ --no-purge",
-    "i18n-mo": "wp i18n make-mo languages/",
-    "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+    "i18n-pot": "wp i18n make-pot . languages/advance-custom-html.pot --exclude=\"src,bin,node_modules\"",
+    "i18n": "npm run i18n-pot",
     "bundle": "wp-scripts build && npm run i18n && npm run plugin-zip"
   },
   "devDependencies": {

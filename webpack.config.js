@@ -5,6 +5,28 @@ const DependencyExtraction = require("@wordpress/dependency-extraction-webpack-p
 // Removes the bpl-tools CSS this plugin never uses, and keeps the rest inside its own panels.
 const DropUnusedCss = require("./bin/drop-unused-css");
 
+// The generated *.asset.php files run only inside WordPress, like every other PHP file of the plugin.
+class GuardAssetFiles {
+  apply(compiler) {
+    const { Compilation, sources } = compiler.webpack;
+    compiler.hooks.thisCompilation.tap("GuardAssetFiles", (compilation) => {
+      compilation.hooks.processAssets.tap(
+        // After @wordpress/dependency-extraction-webpack-plugin has written them.
+        { name: "GuardAssetFiles", stage: Compilation.PROCESS_ASSETS_STAGE_REPORT },
+        (assets) => {
+          Object.keys(assets).filter((file) => file.endsWith(".asset.php")).forEach((file) => {
+            const php = assets[file].source().toString();
+            if (!php.startsWith("<?php return ")) {
+              throw new Error(`${file}: unexpected content`);
+            }
+            compilation.updateAsset(file, new sources.RawSource(php.replace("<?php return ", "<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return ")));
+          });
+        }
+      );
+    });
+  }
+}
+
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
     Object.values(p).length === 2 &&
@@ -48,6 +70,6 @@ module.exports = {
     ...defaultConfig.entry(),
     "admin-dashboard": "./src/admin/admin.js",
   },
-  plugins: [...plugins, new ESLintPlugin(), new DropUnusedCss()],
+  plugins: [...plugins, new ESLintPlugin(), new DropUnusedCss(), new GuardAssetFiles()],
   optimization: {},
 };

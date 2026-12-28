@@ -19,7 +19,11 @@
  */
 const postcss = require("postcss");
 
-const PANELS = ":where(.bPlTabPanel,.bPlPanelBody,.bPlDropdownPopover)";
+// This block's settings (the class on its tab panel in Settings.js). WordPress prints pop-ups at the end of the
+// page, outside that panel, so they are matched by "this block's settings are open".
+const SETTINGS = ".achb-settings";
+const OPEN = `:where(body:has(${SETTINGS}))`;
+const PANELS = `:where(${SETTINGS},body:has(${SETTINGS}) .bPlDropdownPopover)`;
 const BLOCK = '[data-type="bplugins/custom-html"]';
 
 const RULES = {
@@ -37,6 +41,8 @@ const RULES = {
       /\.(addItem|bplItemTitle|itemAction|helpTooltip|helpItem|rateUs)\b/, // Repeater items and help panels.
       /\.components-datetime\b/, // No date settings.
       /\.flex[1-6]\b/,
+      /\.bPlAutoTab\b/, // Not used by the settings tabs.
+      /^\.bPlToolbar \.dashicon$/, // The toolbar has text buttons.
     ],
     keyframes: [],
     scope: [
@@ -44,8 +50,11 @@ const RULES = {
       [/^\.components-button\.has-icon \.dashicon$/, (s) => `${PANELS} ${s}`],
       [/^\.edit-post-visual-editor \.editor-styles-wrapper$/, (s) => `${s}:where(:has(${BLOCK}))`],
       [/^\.(block-editor-block-list__block|wp-block)\[data-align=['"]?full['"]?\]$/, (s) => `${s}:where(${BLOCK},:has(>${BLOCK}))`],
+      [/^\.bPl(TabPanel|PanelBody|Notice)\b/, (s) => s.replace(/^\.bPl\w+/, (c) => `${c}:where(${SETTINGS},${SETTINGS} *)`)],
+      [/^\.bPl/, (s) => `${OPEN} ${s}`], // Pop-ups and the controls they share with the panels.
     ],
-    tokens: ["bPlBlockIcon", "bPlNowEditing", "bPlInspectorInfo", "bPlCustomPopover", "bPlColorPopover", 'status:"info"', 'status:"success"', 'status:"warning"', 'status:"danger"', "addItem", "bplItemTitle", "itemAction", "helpTooltip", "helpItem", "rateUs"],
+    needs: ["achb-settings"],
+    tokens: ["bPlAutoTab", "bPlBlockIcon", "bPlNowEditing", "bPlInspectorInfo", "bPlCustomPopover", "bPlColorPopover", 'status:"info"', 'status:"success"', 'status:"warning"', 'status:"danger"', "addItem", "bplItemTitle", "itemAction", "helpTooltip", "helpItem", "rateUs"],
   },
   // Help & Demos page (build/admin-dashboard.js).
   "admin-dashboard.css": {
@@ -145,8 +154,14 @@ if (require.main === module && process.argv.includes("--check")) {
   const fs = require("fs");
   const path = require("path");
   let bad = 0;
-  Object.entries(RULES).forEach(([file, { tokens }]) => {
+  Object.entries(RULES).forEach(([file, { tokens, needs = [] }]) => {
     const js = fs.readFileSync(path.join(__dirname, "..", "build", file.replace(/\.css$/, ".js")), "utf8");
+    needs
+      .filter((t) => !js.includes(t))
+      .forEach((t) => {
+        console.log(`${file}: "${t}" is missing in the JS; the scoped styles need it`);
+        bad++;
+      });
     tokens
       .filter((t) => js.includes(t))
       .forEach((t) => {

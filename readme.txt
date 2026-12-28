@@ -4,7 +4,7 @@ Donate link: https://bplugins.gumroad.com/l/wpdonate
 Tags: block, code, custom HTML, code snippet, embed code
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 Requires PHP: 7.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -132,20 +132,23 @@ After activation an administrator is asked whether to share usage data. No usage
 = Freemius checkout, only when you click Buy =
 A Buy button on the Pricing or Feature Comparison tab opens the Freemius checkout (checkout.freemius.com). Nothing is sent before the click; what you enter there is handled by Freemius (Terms and Privacy Policy above).
 
+= Links on the Help & Demos page =
+The Help & Demos page (administrators only) has links to bplugins.com, bblockswp.com, facebook.com and wordpress.org. They open only when you click them; nothing is sent before.
+
 
 == Source Code ==
 
 The JavaScript and CSS in the `build` folder and in `vendor/freemius-lite/build` are compiled, and the download holds only the compiled plugin. The human-readable source code is public on GitHub, where you can also report bugs and contribute:
 
-* Source for this release (2.1.4): https://github.com/bPlugins/advance-custom-html-wp/tree/v2.1.4
+* Source for this release (2.1.5): https://github.com/bPlugins/advance-custom-html-wp/tree/v2.1.5
 * Repository: https://github.com/bPlugins/advance-custom-html-wp
 
-In the repository, the `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` and `bin/drop-unused-css.js` are the build setup. `bin/product-data.js` refreshes the plans and prices shown on the Help & Demos page.
+In the repository, the `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` and `bin/drop-unused-css.js` are the build setup. `bin/product-data.js` refreshes the plans and prices shown on the Help & Demos page. The picture on its Welcome tab is our own drawing (`src/admin/images/advance-custom-html.svg`).
 
 To build the plugin yourself (Node.js 20 or newer):
 
 1. Clone both repositories side by side in the same folder, for example `wp-content/plugins`:
-   `git clone --branch v2.1.4 https://github.com/bPlugins/advance-custom-html-wp.git advance-custom-html`
+   `git clone --branch v2.1.5 https://github.com/bPlugins/advance-custom-html-wp.git advance-custom-html`
    `git clone --branch v2.3.1 https://github.com/bPlugins/bpl-tools.git`
 2. In the `advance-custom-html` folder, run `npm ci` and then `npm run build`.
 
@@ -157,7 +160,7 @@ The build is written to the `build` folder.
 * Purpose: our shared library with the Help & Demos page components and common block editor controls.
 
 = Freemius Lite SDK =
-* Source: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.4 (tag v2.3.4)
+* Source: https://github.com/bPlugins/freemius-lite-sdk/tree/v2.3.5 (tag v2.3.5)
 * The copy in this plugin has its own names, so it cannot clash with other plugins. They are made with `bin/scope-fs-lite.js` in our repository (instructions are at the top of that file).
 * License: GPL-2.0-or-later
 * Purpose: the optional usage-data opt-in described under External services.
@@ -213,7 +216,7 @@ Enjoying the plugin? Leave us a review. Your feedback means a lot!
 
 = What types of code can I use with Advance Custom HTML? =
 
-HTML, CSS and JavaScript. Put CSS inside a `<style>` tag and JavaScript inside a `<script>` tag. The free version runs the code on the page. PHP and Python are not run; the Pro version can show them to visitors as code snippets.
+HTML, CSS and JavaScript. Put CSS inside a `<style>` tag and JavaScript inside a `<script>` tag. The free version runs the code on the published page; the preview in the editor shows your HTML and CSS but does not run scripts. PHP and Python are not run; the Pro version can show them to visitors as code snippets.
 
 = How do I add my code to a post or page? =
 
@@ -221,11 +224,15 @@ Add the **Advance Custom HTML** block in the block editor, paste your code and p
 
 = Can I show the live output of my code? =
 
-Yes. The block runs your code on the page. In the editor you can see the result with the **Preview** and **HTML with Preview** buttons.
+Yes. The block runs your code on the published page. In the editor, the **Preview** and **HTML with Preview** buttons show your HTML and CSS; scripts run only on the published page.
 
 = Why was my script removed when I saved? =
 
 WordPress only lets users with the `unfiltered_html` permission (administrators and editors on a normal site) save scripts, styles and iframes. For other users WordPress removes that code when the post is saved. It is the same rule as for the core Custom HTML block.
+
+= Is it safe to let the block run HTML, CSS and JavaScript? =
+
+Running the code you write is the purpose of this block, as with the core Custom HTML block, so the code is printed as you saved it. WordPress decides who may save such code: only users with the `unfiltered_html` capability (normally Administrators and Editors on a single site, and only Super Admins on a multisite network) can save scripts, iframes and event handlers. For all other users, WordPress removes them when the post is saved.
 
 = Does this plugin support syntax highlighting? =
 
@@ -276,6 +283,14 @@ Please report security bugs found in the source code of the Advance Custom HTML 
 
 
 == Changelog ==
+
+= 2.1.5 - 29 December 2026 =
+* **Fix:** The editor border settings open on WordPress 6.6 and 6.7.
+* **Fix:** The list of our other plugins on the Help & Demos page opens again.
+* **Fix:** The saved height of the code editor is checked before it is used.
+* **Update:** Freemius Lite 2.3.5: every value it saves after the opt-in is checked first.
+* **Update:** The settings styles stay inside this block's own panels, and more texts can be translated.
+* **Update:** New picture on the Welcome tab, clearer names for the Pro demos, and a readme question about safety.
 
 = 2.1.4 - 28 December 2026 =
 * **Remove:** The Black Friday deal page, the offer card and the Plugins-page deal link (the sale has ended).

@@ -8,14 +8,17 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-27T09:40:07+00:00\n"
-"Project-Id-Version: Advance Custom HTML 2.1.4\n"
+"POT-Creation-Date: 2026-12-28T10:59:39+00:00\n"
+"Project-Id-Version: Advance Custom HTML 2.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advance-custom-html\n"
 "X-Domain: advance-custom-html\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: advance-custom-html.php:3
+#: includes/class-bplach-admin-menu.php:16
+#: includes/class-bplach-admin-menu.php:17
+#: build/admin-dashboard.js:2
 msgid "Advance Custom HTML"
 msgstr ""
 
@@ -31,7 +34,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: advance-custom-html.php:7
-msgid "http://bplugins.com"
+msgid "https://bplugins.com/"
 msgstr ""
 
 #: advance-custom-html.php:96
@@ -664,6 +667,258 @@ msgstr ""
 msgid "Feature Comparison"
 msgstr ""
 
+#: build/admin-dashboard.js:2
+msgid "Advance Custom HTML - Add HTML, CSS and JavaScript with Live Preview"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Advance Custom HTML lets you add your own HTML, CSS and JavaScript to WordPress posts and pages. The code editor in the block has syntax highlighting, themes and a live preview with a draggable panel."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: The editor border settings open on WordPress 6.6 and 6.7."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: The list of our other plugins opens again."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: More texts can be translated, and the settings styles stay inside this block's own panels."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: New picture on this page, and clearer names for the Pro demos."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Remove: The Black Friday deal page, the offer card and the Plugins-page deal link (the sale has ended)."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: Corrected the free and Pro feature lists."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: Tested with WordPress 7.2."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: This page ships its plans, prices and pictures, so it loads nothing from other sites."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: The editor styles now affect only this block and its settings."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: Pages with the block load less JavaScript: an unused script and React are gone."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: Style values are checked before they are printed in the editor."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: When both the free and Pro versions are active, Pro runs and your blocks stay on the page."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: Deleting the Pro version no longer stops with an error or switches the free version off."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: PHP warning after skipping the opt-in."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "New: Black Friday deal page under Tools (free sites only, while the sale runs) with live sale prices, a countdown and checkout with the coupon applied."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: The dashboard offer card and the Plugins-page link now open the deal page; the sale runs until 7 December 2026."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Added: Black Friday & Cyber Monday seasonal campaign banner with special upgrade offers."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: Updated modern dashboard layout and style."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "New: Reorganized block settings with custom panel iconography."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: Added Word Wrap, Line Numbers, Title Bar, and Copy Button to the free version."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: Added HTML, CSS, JavaScript syntaxes and basic editor color themes to the free version."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: Resolved icon layout and coloring style alignment conflicts in block sidebar."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Redesigned the dashboard with a modern and improved user interface, replacing the previous outdated layout."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Updated and offers to plugins description."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update freemius sdk and little fixes."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update free SDK"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update Modern Dashboard and Fixed Issues"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Show the code to visitors with syntax highlighting"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "40+ editor themes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "More languages: PHP, Python, Java, SQL and JSON"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Copy button type, text and position"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Tab size, Fold gutter, Highlight active line and code suggestion settings"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Editor height and width"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Run the code in a sandbox iframe with its own size"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Created a Design"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Created a Table Using Advance Custom HTML"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Code Snippets like GitHub (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Display code snippets in GitHub(Dark) theme (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Code Snippets with Heading & Copy Button (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Display code snippets with heading & copy button (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Python Code Snippets with Copy Button (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Display some python code with copy button(Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Snippets with Copy Button at Bottom Right Position (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Code snippets wit copy button text in Bottom Right position (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Gutenberg Block"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "HTML, CSS & JavaScript"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Live Preview"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Syntax Highlighting"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Editor Themes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Draggable Preview"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Features"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Insert the Block"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Click <strong>+</strong> in the Gutenberg editor and search for <strong>Advance Custom HTML</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Add Your Code"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Write or paste your custom HTML, CSS and JavaScript directly into the editor block."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Live Preview & Customize"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Adjust themes, toggle wrap, line numbers, and styling from the block settings panel, then click <strong>Publish</strong>."
+msgstr ""
+
 #: build/block/index.js:1
 msgid "General"
 msgstr ""
@@ -685,7 +940,7 @@ msgid "Enable Copy Code Button"
 msgstr ""
 
 #: build/block/index.js:1
-msgid "Show code to visitors, run code inside a safe sandbox (iframe), customize the copy button text, and set a custom copy button position—available exclusively in Premium."
+msgid "Show code to visitors, run code inside a sandbox (iframe), customize the copy button text, and set a custom copy button position—available exclusively in Premium."
 msgstr ""
 
 #: build/block/index.js:1
@@ -1077,7 +1332,7 @@ msgid "Color:"
 msgstr ""
 
 #: build/block/index.js:1
-msgid "Editor Box Sizing & Border"
+msgid "Editor Box Border"
 msgstr ""
 
 #: build/block/index.js:1
@@ -1138,6 +1393,14 @@ msgstr ""
 
 #: build/block/index.js:1
 msgid "Customize sandbox preview width and height—available exclusively in Premium."
+msgstr ""
+
+#: build/block/index.js:1
+msgid "Write Headline"
+msgstr ""
+
+#: build/block/index.js:1
+msgid "Copy Code"
 msgstr ""
 
 #: build/block/index.js:1

@@ -16,7 +16,7 @@ const Settings = ({ attributes, setAttributes }) => {
     <>
       <InspectorControls>
         <TabPanel
-          className="bPlTabPanel"
+          className="bPlTabPanel achb-settings"
           activeClass="activeTab"
           tabs={generalStyleTabs}
         >
