@@ -19,7 +19,7 @@ require_once __DIR__ . '/inc/FreemiusAdmin.php';
 class ACHB_BPluginsFSLite {
 
 	/** SDK release. Also names the script handles, so different copies never share one. */
-	const VERSION = '2.3.4';
+	const VERSION = '2.3.5';
 
 	protected $config;
 	public $prefix = '';

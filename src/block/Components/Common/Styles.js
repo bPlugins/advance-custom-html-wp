@@ -12,7 +12,7 @@ export const cssId = (value) => String(value ?? '').replace(/[^A-Za-z0-9_-]/g, '
 const cssNumber = (value) => (['number', 'string'].includes(typeof value) && '' !== value && Number.isFinite(Number(value)) ? String(value) : '');
 
 // A colour or a border part: no quotes, and every bracket closed, so it can't run into the next rule.
-const cssValue = (value) => {
+export const cssValue = (value) => {
   const clean = sanitizeCSSValue(value);
   const open = (clean.match(/\(/g) || []).length;
   const closed = (clean.match(/\)/g) || []).length;

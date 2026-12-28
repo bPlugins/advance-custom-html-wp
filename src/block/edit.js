@@ -6,7 +6,7 @@ import CodeMirror, { EditorView } from "@uiw/react-codemirror";
 
 import { __ } from "@wordpress/i18n";
 import Settings from "./Components/Backend/Settings/Settings";
-import Styles, { cssId } from "./Components/Common/Styles";
+import Styles, { cssId, cssValue } from "./Components/Common/Styles";
 import { themeMap } from "./utils/functions";
 
 import {
@@ -112,7 +112,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
             <div className="achb-heading">
               <RichText
                 tagName="p"
-                placeholder="Write Headline"
+                placeholder={__("Write Headline", "advance-custom-html")}
                 value={headingStyles.headlineText}
                 onChange={(headlineText) =>
                   setAttributes({
@@ -134,7 +134,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   {copied ? (
                     <CheckMark />
                   ) : (
-                    <IoCopyOutline title="Copy Code" />
+                    <IoCopyOutline title={__("Copy Code", "advance-custom-html")} />
                   )}
                 </div>
               )}
@@ -143,7 +143,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
             <CodeMirror
               className="achb-code-editor"
               value={HTML}
-              height={height}
+              height={cssValue(height)}
               extensions={extensions}
               theme={themeMap[theme]}
               onChange={(value) => {

@@ -19,7 +19,7 @@ if (!defined('ABSPATH')) {
 class ACHB_Freemius_Lite
 {
 
-	const SDK_VERSION = '2.3.4';
+	const SDK_VERSION = '2.3.5';
 	const API_ENDPOINT = 'https://api.bplugins.com/wp-json/freemius/v1/middleware/';
 
 	private $endpoint;
@@ -178,7 +178,7 @@ class ACHB_Freemius_Lite
 class ACHB_FreemiusLiteAdmin
 {
 
-	const FS_VERSION = '2.3.4';
+	const FS_VERSION = '2.3.5';
 	const ACCOUNTS_KEY = 'fs_lite_accounts';
 	const NONCE = 'fs_lite_nonce';
 
@@ -328,19 +328,13 @@ class ACHB_FreemiusLiteAdmin
 
 				if (!empty($info['user_id'])) {
 					$api = new ACHB_Freemius_Lite('user', (int) $info['user_id'], $info['user_public_key'] ?? '', $info['user_secret_key'] ?? '');
-					$site = (object) $this->post_array('site');
-					$site->user_id = (int) $info['user_id']; // Lets achb_fs_lite_uninstall() tell whether another plugin still uses this user.
-					$a = $this->accounts((int) $info['user_id'], $this->clean_user((array) $api->fs_api('')), $site);
+					// Only checked, known fields are stored: the user comes from the API, the site from the request.
+					$uid = (int) $info['user_id'];
+					$site = $this->clean_site($this->post_array('site'), $uid);
+					$a = $this->accounts($uid, $this->clean_user($api->fs_api(''), $uid), $site);
 					unset($a['admin_notices'][$this->config->slug]['activation_pending']);
 				} elseif ($notice && isset($info['pending_activation'])) {
-					if (isset($notice['activation_pending']['message'])) {
-						$notice['activation_pending']['message'] = str_replace(
-							['{name}', '{email}'],
-							[$this->plugin_name, wp_get_current_user()->user_email],
-							$notice['activation_pending']['message']
-						);
-					}
-					$a['admin_notices'][$this->config->slug] = $notice;
+					$a['admin_notices'][$this->config->slug] = $this->clean_notice($notice);
 				}
 				unset($a['plugin_data'][$this->config->slug]['is_anonymous']);
 			}
@@ -521,7 +515,8 @@ class ACHB_FreemiusLiteAdmin
 			return;
 		}
 		$handle = 'achb-fs-lite-opt-in-' . $ver;
-		wp_enqueue_script($handle, $url . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $ver, true);
+		$asset = require dirname(__DIR__) . '/build/opt-in-form.asset.php';
+		wp_enqueue_script($handle, $url . 'build/opt-in-form.js', array_merge($asset['dependencies'], ['wp-util']), $asset['version'], true);
 		wp_add_inline_script($handle, $this->handler_call('achbFsLiteOptInHandler'));
 		wp_enqueue_style($handle, $url . 'build/opt-in-form.css', ['dashicons'], $ver);
 		wp_enqueue_style($handle . '-extra', $url . 'build/style-opt-in-form.css', [], $ver);
@@ -637,6 +632,93 @@ class ACHB_FreemiusLiteAdmin
 			&& $key($info['install_public_key'] ?? '', 'pk') && $key($info['install_secret_key'] ?? '', 'sk');
 	}
 
+	/** A Freemius id as an integer, or 0 when it is not one. */
+	private function clean_id($v): int
+	{
+		return is_scalar($v) && ctype_digit((string) $v) ? (int) $v : 0;
+	}
+
+	/** A Freemius key ("pk" or "sk"), or '' when it does not look like one. */
+	private function clean_key($v, string $type): string
+	{
+		$pattern = 'pk' === $type ? '/^pk_[A-Za-z0-9]+$/D' : '/^sk_\S+$/D';
+		return is_string($v) && 1 === preg_match($pattern, $v) ? $v : '';
+	}
+
+	/**
+	 * The user fields the SDK keeps, each checked. Anything else in the API's answer is dropped, and
+	 * so are the details of a different user or of a failed request.
+	 *
+	 * @param mixed $response The API's answer: the user itself, or the user under `data`.
+	 */
+	private function clean_user($response, int $uid): array
+	{
+		$user = (array) $response;
+		if (isset($user['data']) && (is_object($user['data']) || is_array($user['data']))) {
+			$user = (array) $user['data'];
+		}
+		$clean = ['id' => $uid];
+		if ($this->clean_id($user['id'] ?? '') !== $uid) {
+			return $clean;
+		}
+		$email = is_string($user['email'] ?? null) ? sanitize_email($user['email']) : '';
+		if (is_email($email)) {
+			$clean['email'] = $email;
+		}
+		foreach (['first', 'last'] as $k) {
+			if (is_string($user[$k] ?? null)) {
+				$clean[$k] = sanitize_text_field($user[$k]);
+			}
+		}
+		foreach (['public_key' => 'pk', 'secret_key' => 'sk'] as $k => $type) {
+			$key = $this->clean_key($user[$k] ?? '', $type);
+			if ('' !== $key) {
+				$clean[$k] = $key;
+			}
+		}
+		return $clean;
+	}
+
+	/**
+	 * The install fields the SDK reads, each checked. Null when the id or a key is missing or
+	 * malformed: such an install could not be used anyway.
+	 */
+	private function clean_site(array $site, int $uid): ?object
+	{
+		$id = $this->clean_id($site['install_id'] ?? ($site['id'] ?? ''));
+		$public = $this->clean_key($site['public_key'] ?? '', 'pk');
+		$secret = $this->clean_key($site['secret_key'] ?? '', 'sk');
+		if (!$id || '' === $public || '' === $secret) {
+			return null;
+		}
+		return (object) [
+			'install_id' => $id,
+			'id' => $id,
+			'public_key' => $public,
+			'secret_key' => $secret,
+			'user_id' => $uid, // Lets achb_fs_lite_uninstall() tell whether another plugin still uses this user.
+		];
+	}
+
+	/** The "check your email" notice: its known text fields and flags only. */
+	private function clean_notice(array $notice): array
+	{
+		$pending = is_array($notice['activation_pending'] ?? null) ? $notice['activation_pending'] : [];
+		$text = static function (string $k) use ($pending): string {
+			return is_string($pending[$k] ?? null) ? sanitize_text_field($pending[$k]) : '';
+		};
+		return [
+			'activation_pending' => [
+				'message' => str_replace(['{name}', '{email}'], [$this->plugin_name, wp_get_current_user()->user_email], $text('message')),
+				'title' => $text('title'),
+				'type' => sanitize_key($text('type')),
+				'id' => 'activation_pending',
+				'dismissible' => true,
+				'sticky' => true,
+			],
+		];
+	}
+
 	/* ----- anonymous id ----- */
 
 	public function anonymous_id(): string
@@ -674,27 +756,6 @@ class ACHB_FreemiusLiteAdmin
 		$a[$key][$this->config->slug] = $value;
 		update_option(self::ACCOUNTS_KEY, $a, false);
 		$this->cached_accounts = null;
-	}
-
-	/**
-	 * Keeps only the account's id, name and email from the server's reply, each one sanitized.
-	 */
-	private function clean_user(array $reply): array
-	{
-		$raw = isset($reply['data']) && (is_object($reply['data']) || is_array($reply['data'])) ? (array) $reply['data'] : $reply;
-		$user = [];
-		if (isset($raw['id']) && is_scalar($raw['id'])) {
-			$user['id'] = absint($raw['id']);
-		}
-		if (isset($raw['email']) && is_scalar($raw['email'])) {
-			$user['email'] = sanitize_email((string) $raw['email']);
-		}
-		foreach (['first', 'last'] as $key) {
-			if (isset($raw[$key]) && is_scalar($raw[$key])) {
-				$user[$key] = sanitize_text_field((string) $raw[$key]);
-			}
-		}
-		return $user;
 	}
 
 	public function accounts(?int $uid = null, array $udata = [], ?object $site = null): array
