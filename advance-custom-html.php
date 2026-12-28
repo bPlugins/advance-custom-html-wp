@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Advance Custom HTML
  * Description: Add custom HTML, CSS and JavaScript to your pages with a code editor block that has live preview and syntax highlighting.
- * Version: 2.1.4
+ * Version: 2.1.5
  * Author: bPlugins
  * Author URI: https://bplugins.com/
  * Requires at least: 6.6
@@ -34,7 +34,7 @@ if (
 	return;
 }
 
-define('ACHB_VERSION', '2.1.4');
+define('ACHB_VERSION', '2.1.5');
 define('ACHB_DIR_URL', plugin_dir_url(__FILE__));
 define('ACHB_DIR_PATH', plugin_dir_path(__FILE__));
 

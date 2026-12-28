@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Give Advance Custom HTML its own private copy of the bPlugins Freemius Lite SDK
- * (https://github.com/bPlugins/freemius-lite-sdk, release v2.3.4).
+ * (https://github.com/bPlugins/freemius-lite-sdk, release v2.3.5).
  *
  * Many bPlugins plugins ship this SDK with the same class, function and
  * script names. PHP and WordPress keep only the first one loaded, so on a
@@ -13,6 +13,7 @@
  *   fs_lite_dynamic_init(), fs_lite_uninstall()         ->  achb_…
  *   script handle fs-lite-opt-in-*  ->  achb-fs-lite-…
  *   JS handler window.fsLiteOptInHandler -> window.achbFsLiteOptInHandler
+ *   webpack global webpackChunkfreemius_lite -> webpackChunkachb_freemius_lite
  *
  * Stored data keeps its names (fs_lite_accounts, fs_lite_unique_id,
  * advance-custom-html-redirect), so existing sites keep their opt-in answer. The AJAX
@@ -38,7 +39,8 @@
  * - keeps set_basename(): installed Pro copies call it. When Pro is activated, the free plugin switches
  *   itself off, as before 2.1.4. It no longer switches Pro off;
  * - removes the class_exists() / function_exists() checks around the SDK's own code;
- * - saves only the id, name and email from the server's reply after the opt-in, each one sanitized;
+ * - loads the opt-in script with the dependencies and version from its own opt-in-form.asset.php, and lets
+ *   that file run only inside WordPress;
  * - replaces the uninstall callback the old copy stored ('FSActivate', a class that no longer exists),
  *   which would end in a fatal error when the plugin is deleted.
  *
@@ -66,6 +68,7 @@ const files = {
 	admin: 'inc/FreemiusAdmin.php',
 	uninstall: 'inc/Uninstall.php',
 	optin: 'build/opt-in-form.js',
+	asset: 'build/opt-in-form.asset.php',
 	css: 'build/style-opt-in-form.css',
 	cssRtl: 'build/style-opt-in-form-rtl.css',
 	cssForm: 'build/opt-in-form.css',
@@ -374,36 +377,20 @@ try {
 	}
 	sub( 'start', /^\/\/ Outside the class check: [^\n]*\n/m, '', 'class check comment' );
 
-	// 4j. The server's reply with the new account is cleaned before it is saved.
-	sub( 'admin', /\(array\) \$api->fs_api\(''\), \$site\)/, () => "$this->clean_user((array) $api->fs_api('')), $site)", 'account reply' );
+	// 4j. The opt-in script takes its dependencies and version from its build file. 'wp-util' is added: the script
+	// uses wp.ajax, which the build can't see. The file itself runs only inside WordPress.
 	sub(
 		'admin',
-		/\tpublic function accounts\(\?int \$uid = null/,
-		( m ) =>
-			"\t/**\n" +
-			"\t * Keeps only the account's id, name and email from the server's reply, each one sanitized.\n" +
-			"\t */\n" +
-			"\tprivate function clean_user(array $reply): array\n" +
-			"\t{\n" +
-			"\t\t$raw = isset($reply['data']) && (is_object($reply['data']) || is_array($reply['data'])) ? (array) $reply['data'] : $reply;\n" +
-			"\t\t$user = [];\n" +
-			"\t\tif (isset($raw['id']) && is_scalar($raw['id'])) {\n" +
-			"\t\t\t$user['id'] = absint($raw['id']);\n" +
-			"\t\t}\n" +
-			"\t\tif (isset($raw['email']) && is_scalar($raw['email'])) {\n" +
-			"\t\t\t$user['email'] = sanitize_email((string) $raw['email']);\n" +
-			"\t\t}\n" +
-			"\t\tforeach (['first', 'last'] as $key) {\n" +
-			"\t\t\tif (isset($raw[$key]) && is_scalar($raw[$key])) {\n" +
-			"\t\t\t\t$user[$key] = sanitize_text_field((string) $raw[$key]);\n" +
-			"\t\t\t}\n" +
-			"\t\t}\n" +
-			"\t\treturn $user;\n" +
-			"\t}\n" +
-			"\n" +
-			m,
-		'clean_user()'
+		/(\t*)(wp_enqueue_script\(\$handle, \$url \. 'build\/opt-in-form\.js', )\['react', 'react-dom', 'wp-util'\], \$ver, true\);/,
+		( m, i, call ) =>
+			`${ i }$asset = require dirname(__DIR__) . '/build/opt-in-form.asset.php';\n` +
+			`${ i }${ call }array_merge($asset['dependencies'], ['wp-util']), $asset['version'], true);`,
+		'opt-in script dependencies'
 	);
+	sub( 'asset', /^<\?php return array\(/, "<?php if ( ! defined( 'ABSPATH' ) ) { exit; } return array(", 'asset file guard' );
+
+	// 4k. The script's webpack global is private too: with a shared one, two copies could mix their parts.
+	sub( 'optin', /\bwebpackChunkfreemius_lite\b/g, `webpackChunk${ prefix }_freemius_lite`, 'webpack global', 2 );
 
 	// 5. Nothing shared may be left.
 	const left = [
@@ -414,6 +401,7 @@ try {
 		[ /(?<![a-z]_)\bfs_lite_uninstall\b/, 'fs_lite_uninstall' ],
 		[ /\bfsLiteOptInHandler\b|fsLiteNoticeHandler/, 'fsLite…Handler' ],
 		[ /'fs-lite-(opt-in|admin-notice)-'/, 'fs-lite-… handle' ],
+		[ /webpackChunkfreemius_lite/, 'webpackChunkfreemius_lite' ],
 	];
 	for ( const [ key, s ] of Object.entries( src ) ) {
 		for ( const [ re, label ] of left ) {

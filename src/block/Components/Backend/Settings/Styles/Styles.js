@@ -1,7 +1,8 @@
 import {
   PanelBody,
   RangeControl,
-  BorderControl,
+  BorderControl as StableBorderControl,
+  __experimentalBorderControl,
 } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import React from "react";
@@ -12,6 +13,9 @@ import {
   Notice,
 } from "../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../utils/functions";
+
+// WordPress 6.6 and 6.7 have this control only under its experimental name.
+const BorderControl = StableBorderControl || __experimentalBorderControl;
 
 const PanelIconEditor = (
   <svg viewBox="0 0 24 24">
@@ -72,7 +76,7 @@ const Styles = ({ attributes, setAttributes }) => {
         title={
           <div className="achb-panel-title">
             {PanelIconEditor}
-            {__("Editor Box Sizing & Border", "advance-custom-html")}
+            {__("Editor Box Border", "advance-custom-html")}
           </div>
         }
         initialOpen={false}

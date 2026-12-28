@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="483" viewBox="0 0 628 483" font-family="Consolas, monospace">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5495f8"/><stop offset="1" stop-color="#146ef5"/></linearGradient></defs>
+<ellipse cx="314" cy="446" rx="250" ry="14" fill="#eef2f9"/>
+<circle cx="96" cy="96" r="44" fill="#eaf1fe"/><circle cx="560" cy="372" r="54" fill="#eaf1fe"/><circle cx="548" cy="66" r="14" fill="#ffe3cc"/><circle cx="62" cy="330" r="10" fill="#ffe3cc"/>
+<!-- editor window -->
+<rect x="66" y="58" width="382" height="300" rx="14" fill="#1f2a44"/>
+<path d="M66 72a14 14 0 0 1 14-14h354a14 14 0 0 1 14 14v22H66z" fill="#2d3b5e"/>
+<circle cx="86" cy="76" r="5" fill="#ff7a00"/><circle cx="103" cy="76" r="5" fill="#ffc46b"/><circle cx="120" cy="76" r="5" fill="#85b4fa"/>
+<rect x="146" y="66" width="62" height="28" rx="6" fill="#1f2a44"/><rect x="146" y="84" width="62" height="10" fill="#1f2a44"/>
+<text x="177" y="85" font-size="12" fill="#e7f0fe" text-anchor="middle">HTML</text><text x="236" y="85" font-size="12" fill="#8fa3cc" text-anchor="middle">CSS</text><text x="280" y="85" font-size="12" fill="#8fa3cc" text-anchor="middle">JS</text>
+<g font-size="13" fill="#5f719c" text-anchor="end"><text x="94" y="124">1</text><text x="94" y="149">2</text><text x="94" y="174">3</text><text x="94" y="199">4</text><text x="94" y="224">5</text><text x="94" y="249">6</text><text x="94" y="274">7</text><text x="94" y="299">8</text><text x="94" y="324">9</text></g>
+<g font-size="14" fill="#c9d6f2">
+<text x="108" y="124"><tspan fill="#85b4fa">&lt;section</tspan> <tspan fill="#ffc46b">class</tspan>=<tspan fill="#9ddfb0">"card"</tspan><tspan fill="#85b4fa">&gt;</tspan></text>
+<text x="124" y="149"><tspan fill="#85b4fa">&lt;h2&gt;</tspan>Hello<tspan fill="#85b4fa">&lt;/h2&gt;</tspan></text>
+<text x="124" y="174"><tspan fill="#85b4fa">&lt;button&gt;</tspan>Click<tspan fill="#85b4fa">&lt;/button&gt;</tspan></text>
+<text x="108" y="199"><tspan fill="#85b4fa">&lt;/section&gt;</tspan></text>
+<text x="108" y="224"><tspan fill="#85b4fa">&lt;style&gt;</tspan></text>
+<text x="124" y="249"><tspan fill="#ffc46b">.card</tspan> { color: <tspan fill="#9ddfb0">navy</tspan>; }</text>
+<text x="108" y="274"><tspan fill="#85b4fa">&lt;/style&gt;</tspan></text></g>
+<rect x="108" y="288" width="2" height="16" fill="#ff7a00"/>
+<!-- preview window -->
+<rect x="336" y="196" width="238" height="226" rx="14" fill="#c9d9f6"/><rect x="328" y="186" width="238" height="226" rx="14" fill="#fff" stroke="#b6d2fc" stroke-width="2"/>
+<path d="M329 200a13 13 0 0 1 13-13h210a13 13 0 0 1 13 13v16H329z" fill="#e7f0fe"/>
+<circle cx="346" cy="202" r="4" fill="#85b4fa"/><circle cx="359" cy="202" r="4" fill="#85b4fa"/><circle cx="372" cy="202" r="4" fill="#85b4fa"/>
+<g fill="#85b4fa"><circle cx="538" cy="198" r="1.8"/><circle cx="545" cy="198" r="1.8"/><circle cx="552" cy="198" r="1.8"/><circle cx="538" cy="205" r="1.8"/><circle cx="545" cy="205" r="1.8"/><circle cx="552" cy="205" r="1.8"/></g>
+<rect x="346" y="232" width="202" height="74" rx="8" fill="url(#g)"/><circle cx="378" cy="258" r="11" fill="#fff" opacity=".9"/><path d="M346 298l48-30 34 22 40-34 80 44v-2a8 8 0 0 1-8 8H354a8 8 0 0 1-8-8z" fill="#fff" opacity=".35"/>
+<text x="346" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2a44">Hello</text>
+<rect x="346" y="345" width="176" height="6" rx="3" fill="#dbe5f7"/><rect x="346" y="357" width="128" height="6" rx="3" fill="#dbe5f7"/>
+<rect x="346" y="374" width="74" height="26" rx="6" fill="#ff7a00"/><text x="383" y="391" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Click</text>
+<path d="M408 386l0 26 6-6 5 11 6-3-5-10 9 0z" fill="#1f2a44" stroke="#fff" stroke-width="1.5"/>
+</svg>

@@ -13,8 +13,8 @@ class BPLACH_Admin_Menu {
   public function bplach_admin_menu() {
     add_submenu_page(
       'tools.php',
-      'Advance Custom HTML',
-      'Advance Custom HTML',
+      esc_html__('Advance Custom HTML', 'advance-custom-html'),
+      esc_html__('Advance Custom HTML', 'advance-custom-html'),
       'manage_options',
       'advanced-custom-html',
       [$this, 'renderPage'],

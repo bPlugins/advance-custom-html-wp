@@ -2,7 +2,7 @@
   "apiVersion": 3,
   "name": "bplugins/custom-html",
   "title": "Advance Custom HTML",
-  "version": "2.1.4",
+  "version": "2.1.5",
   "description": "Write custom HTML, CSS and JavaScript with a live preview, editor themes and syntax highlighting.",
   "category": "widgets",
   "keywords": [
