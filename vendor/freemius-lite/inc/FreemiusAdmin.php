@@ -330,7 +330,7 @@ class ACHB_FreemiusLiteAdmin
 					$api = new ACHB_Freemius_Lite('user', (int) $info['user_id'], $info['user_public_key'] ?? '', $info['user_secret_key'] ?? '');
 					$site = (object) $this->post_array('site');
 					$site->user_id = (int) $info['user_id']; // Lets achb_fs_lite_uninstall() tell whether another plugin still uses this user.
-					$a = $this->accounts((int) $info['user_id'], (array) $api->fs_api(''), $site);
+					$a = $this->accounts((int) $info['user_id'], $this->clean_user((array) $api->fs_api('')), $site);
 					unset($a['admin_notices'][$this->config->slug]['activation_pending']);
 				} elseif ($notice && isset($info['pending_activation'])) {
 					if (isset($notice['activation_pending']['message'])) {
@@ -674,6 +674,27 @@ class ACHB_FreemiusLiteAdmin
 		$a[$key][$this->config->slug] = $value;
 		update_option(self::ACCOUNTS_KEY, $a, false);
 		$this->cached_accounts = null;
+	}
+
+	/**
+	 * Keeps only the account's id, name and email from the server's reply, each one sanitized.
+	 */
+	private function clean_user(array $reply): array
+	{
+		$raw = isset($reply['data']) && (is_object($reply['data']) || is_array($reply['data'])) ? (array) $reply['data'] : $reply;
+		$user = [];
+		if (isset($raw['id']) && is_scalar($raw['id'])) {
+			$user['id'] = absint($raw['id']);
+		}
+		if (isset($raw['email']) && is_scalar($raw['email'])) {
+			$user['email'] = sanitize_email((string) $raw['email']);
+		}
+		foreach (['first', 'last'] as $key) {
+			if (isset($raw[$key]) && is_scalar($raw[$key])) {
+				$user[$key] = sanitize_text_field((string) $raw[$key]);
+			}
+		}
+		return $user;
 	}
 
 	public function accounts(?int $uid = null, array $udata = [], ?object $site = null): array

@@ -90,7 +90,7 @@ const EditorSettings = ({ attributes, setAttributes }) => {
       />
 
       <Notice status="premium" isIcon={true}>
-        {__("Customize tab indent size, highlight line under cursor, allow code folding, enable code suggestions, and unlock all premium themes/languages—available exclusively in Premium.", "advance-custom-html")}
+        {__("The Pro version adds settings to change the tab size and to turn the active line, code folding and code suggestions on or off, plus more themes and languages.", "advance-custom-html")}
       </Notice>
     </PanelBody>
   );

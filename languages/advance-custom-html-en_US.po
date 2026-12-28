@@ -685,7 +685,7 @@ msgid "Enable Copy Code Button"
 msgstr ""
 
 #: build/block/index.js:1
-msgid "Show code to visitors, run code inside a safe sandbox (iframe), adjust copy button appearance, customize button text, and set custom button position—available exclusively in Premium."
+msgid "Show code to visitors, run code inside a safe sandbox (iframe), customize the copy button text, and set a custom copy button position—available exclusively in Premium."
 msgstr ""
 
 #: build/block/index.js:1
@@ -713,7 +713,7 @@ msgid "Enable Word Wrap"
 msgstr ""
 
 #: build/block/index.js:1
-msgid "Customize tab indent size, highlight line under cursor, allow code folding, enable code suggestions, and unlock all premium themes/languages—available exclusively in Premium."
+msgid "The Pro version adds settings to change the tab size and to turn the active line, code folding and code suggestions on or off, plus more themes and languages."
 msgstr ""
 
 #: build/block/index.js:1
