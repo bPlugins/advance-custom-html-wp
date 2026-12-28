@@ -31,7 +31,7 @@ export const dashboardInfo = (info) => {
     },
     changelogs: [
       {
-        version: "2.1.4 - 27 December 2026",
+        version: "2.1.4 - 28 December 2026",
         type: 'update',
         list: [
           "Remove: The Black Friday deal page, the offer card and the Plugins-page deal link (the sale has ended).",

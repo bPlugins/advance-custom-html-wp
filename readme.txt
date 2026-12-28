@@ -277,7 +277,7 @@ Please report security bugs found in the source code of the Advance Custom HTML 
 
 == Changelog ==
 
-= 2.1.4 - 27 December 2026 =
+= 2.1.4 - 28 December 2026 =
 * **Remove:** The Black Friday deal page, the offer card and the Plugins-page deal link (the sale has ended).
 * **Update:** Corrected the free and Pro feature lists, and added the Source Code and External services sections.
 * **Update:** Tested with WordPress 7.2.

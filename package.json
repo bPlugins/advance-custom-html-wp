@@ -17,6 +17,7 @@
     "lint:pkg-json": "wp-scripts lint-pkg-json",
     "packages-update": "wp-scripts packages-update",
     "plugin-zip": "node bin/plugin-zip.js",
+    "zip": "node bin/plugin-zip.js",
     "test:e2e": "wp-scripts test-e2e",
     "test:unit": "wp-scripts test-unit-js",
     "i18n-pot": "wp i18n make-pot . languages/advance-custom-html.pot --exclude=\"src,bin,node_modules\" && cp ./languages/advance-custom-html.pot ./languages/advance-custom-html-en_US.po",
