@@ -13,6 +13,7 @@ import {
   Notice,
 } from "../../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../utils/functions";
+import { cssBorderValue } from "../../../Common/Styles";
 
 // WordPress 6.6 and 6.7 have this control only under its experimental name.
 const BorderControl = StableBorderControl || __experimentalBorderControl;
@@ -63,9 +64,9 @@ const Styles = ({ attributes, setAttributes }) => {
   } = options;
 
   const colors = [
-    { name: "White", color: "#ffffff" },
-    { name: "Black", color: "#000000" },
-    { name: "Sky Blue", color: "#bbccfc" },
+    { name: __("White", "advance-custom-html"), color: "#ffffff" },
+    { name: __("Black", "advance-custom-html"), color: "#000000" },
+    { name: __("Sky Blue", "advance-custom-html"), color: "#bbccfc" },
   ];
 
   return (
@@ -87,7 +88,7 @@ const Styles = ({ attributes, setAttributes }) => {
           onChange={(val) =>
             setAttributes({ mainEditor: updateData(mainEditor, val, "border") })
           }
-          value={border}
+          value={cssBorderValue(border)}
         />
 
         <RangeControl

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Refreshes src/admin/utils/product.json: the plans, prices and free vs Pro feature lists shown on
+ * Refreshes src/admin/utils/product.json: the plans and prices shown on
  * the Pricing and Feature Comparison tabs of the Help & Demos page.
  *
  * The plugin ships this data, so the administrator's browser requests nothing from our servers.
- * Only prices are taken from the API; the feature lists are written here (see below).
+ * Only the ids and prices are taken from the API; plan names and feature lists are in src/admin/utils/data.js,
+ * where they can be translated.
  *
  * Run by hand before a release, then rebuild and commit product.json:
  *
@@ -19,34 +20,6 @@ const path = require("path");
 const PRODUCT_ID = "16894";
 const URL = `https://api.bplugins.com/wp-json/bpl/v1/products/${PRODUCT_ID}`;
 const OUT = path.join(__dirname, "..", "src", "admin", "utils", "product.json");
-
-// What each version really does, so a change on the sales site can't misstate the free plugin here.
-// Keep in step with `proFeatures` in src/admin/utils/data.js and the lists in readme.txt.
-const FREE = [
-  "Run your own HTML, CSS and JavaScript on the page",
-  "Edit code and preview output together",
-  "Live Output Preview",
-  "Autocomplete suggestions",
-  "Draggable Preview Panel",
-  "Editor Font Size",
-  "4 editor themes",
-  "Line numbers and word wrap in the editor",
-  "Title bar and copy button in the editor",
-  "Fully responsive",
-  "Lightweight and fast",
-];
-
-const PRO = [
-  "Show the code to visitors with syntax highlighting",
-  "40+ editor themes",
-  "More languages: PHP, Python, Java, SQL and JSON",
-  "Copy button type, text and position",
-  "Tab size, Fold gutter, Highlight active line and code suggestion settings",
-  "Editor height and width",
-  "Run the code in a sandbox iframe with its own size",
-];
-
-const features = (titles) => titles.map((title) => ({ title, description: null }));
 
 (async () => {
   try {
@@ -66,8 +39,8 @@ const features = (titles) => titles.map((title) => ({ title, description: null }
       slug: data.slug,
       title: data.title,
       plans: [
-        { id: free.id, name: free.name, title: free.title, description: free.description, features: features(FREE) },
-        { id: pro.id, name: pro.name, title: pro.title, description: pro.description, pricing: pro.pricing, features: features([...FREE, ...PRO]) },
+        { id: free.id, name: free.name },
+        { id: pro.id, name: pro.name, pricing: pro.pricing },
       ],
     };
 

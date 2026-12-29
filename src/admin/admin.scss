@@ -1,4 +1,4 @@
-:root {
+.bPlDashboard {
   --bpl-dashboard-primary-color: #F86893;
   --bpl-dashboard-primary-color-rgb: 11, 129, 238;
   --bpl-dashboard-secondary-color: #8C74FD;
@@ -10,3 +10,8 @@
 }
 
 @import '../../../bpl-tools/Admin/style.scss';
+
+// WordPress gives every ".card" in wp-admin this width. The class has our prefix now, so it is set here.
+.bPlDashboardDemos .card {
+  max-width: 520px;
+}
