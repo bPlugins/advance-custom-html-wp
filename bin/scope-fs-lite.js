@@ -41,6 +41,7 @@
  * - removes the class_exists() / function_exists() checks around the SDK's own code;
  * - loads the opt-in script with the dependencies and version from its own opt-in-form.asset.php, and lets
  *   that file run only inside WordPress;
+ * - asks for emails about offers with a separate box that starts unticked;
  * - replaces the uninstall callback the old copy stored ('FSActivate', a class that no longer exists),
  *   which would end in a fatal error when the plugin is deleted.
  *
@@ -391,6 +392,25 @@ try {
 
 	// 4k. The script's webpack global is private too: with a shared one, two copies could mix their parts.
 	sub( 'optin', /\bwebpackChunkfreemius_lite\b/g, `webpackChunk${ prefix }_freemius_lite`, 'webpack global', 2 );
+
+	// 4l. Emails about offers are a separate choice: a box that starts unticked, sent as is_marketing_allowed (the
+	// full Freemius SDK sends the same field). The texts no longer tie offers to "Allow & Continue", and the details
+	// name everything the form sends.
+	const only = 'Only if you tick the box: educational content and occasional offers.';
+	sub( 'optin', /security & feature updates, educational content, and occasional offers, and to share/g, 'security & feature updates, and to share', 'opt-in text' );
+	sub( 'optin', /, and receive notifications about special offers and awesome new features\./g, `. ${ only }`, 'profile tooltip', 2 );
+	sub( 'optin', /, warn you about security issues before they become public knowledge, and send you special offers\./g, ' and warn you about security issues before they become public knowledge.', 'opt-out text' );
+	sub( 'optin', /Homepage URL & title, WP & PHP versions, and site language/g, 'Homepage URL & title, admin URL, WP & PHP versions, site language, an anonymous site ID, and whether it is a local test site', 'site details', 2 );
+	sub( 'optin', /"Your WordPress (?:","user's",": |users: )first & last name, and email address"/g, '"Your first & last name, and email address"', 'profile details' );
+	sub(
+		'optin',
+		/(\(0,\w+\.createElement\))(\("input",\{type:"hidden",name:"is_diagnostic_tracking_allowed",value:"1"\}\)\),)/,
+		( m, el, rest ) =>
+			`${ el }${ rest }${ el }("input",{type:"hidden",name:"is_marketing_allowed",value:"0"}),` +
+			`${ el }("label",{style:{display:"block",margin:"0 0 10px"}},${ el }("input",{type:"checkbox",name:"is_marketing_allowed",value:"1"}),` +
+			`"Also email me educational content and occasional offers (optional)"),`,
+		'separate box for offers'
+	);
 
 	// 5. Nothing shared may be left.
 	const left = [

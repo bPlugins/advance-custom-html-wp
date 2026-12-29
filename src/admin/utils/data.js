@@ -2,15 +2,56 @@ import { __ } from '@wordpress/i18n';
 
 import icon from '../images/icon-128x128.png';
 import thumbnail from '../images/advance-custom-html.png';
+import plans from './product.json';
 
 const slug = 'advance-custom-html';
+
+// What each version really does (keep in step with the lists in readme.txt). They are written here, not taken from the
+// sales site, so a change there can't misstate the free plugin.
+const freeFeatures = [
+  __("Run your own HTML, CSS and JavaScript on the page", 'advance-custom-html'),
+  __("Edit code and preview output together", 'advance-custom-html'),
+  __("Live Output Preview", 'advance-custom-html'),
+  __("Autocomplete suggestions", 'advance-custom-html'),
+  __("Draggable Preview Panel", 'advance-custom-html'),
+  __("Editor Font Size", 'advance-custom-html'),
+  __("4 editor themes", 'advance-custom-html'),
+  __("Line numbers and word wrap in the editor", 'advance-custom-html'),
+  __("Title bar and copy button in the editor", 'advance-custom-html'),
+  __("Fully responsive", 'advance-custom-html'),
+  __("Lightweight and fast", 'advance-custom-html'),
+];
+
+const proFeatures = [
+  __("Show the code to visitors with syntax highlighting", 'advance-custom-html'),
+  __("40+ editor themes", 'advance-custom-html'),
+  __("More languages: PHP, Python, Java, SQL and JSON", 'advance-custom-html'),
+  __("Copy button type, text and position", 'advance-custom-html'),
+  __("Tab size, Fold gutter, Highlight active line and code suggestion settings", 'advance-custom-html'),
+  __("Editor height and width", 'advance-custom-html'),
+  __("Run the code in a sandbox iframe with its own size", 'advance-custom-html')
+];
+
+const planInfo = {
+  free: { title: __('Free', 'advance-custom-html'), features: freeFeatures },
+  pro: { title: __('Pro', 'advance-custom-html'), features: [...freeFeatures, ...proFeatures] },
+};
+
+// The plans for the Pricing and Feature Comparison tabs: ids and prices from product.json (bin/product-data.js).
+export const product = {
+  ...plans,
+  plans: plans.plans.map((plan) => ({
+    ...plan,
+    title: planInfo[plan.name].title,
+    features: planInfo[plan.name].features.map((title) => ({ title })),
+  })),
+};
 
 export const dashboardInfo = (info) => {
   const { version, adminUrl = '' } = info;
 
   return {
     name: __('Advance Custom HTML', 'advance-custom-html'),
-    displayName: __('Advance Custom HTML - Add HTML, CSS and JavaScript with Live Preview', 'advance-custom-html'),
     description: __("Advance Custom HTML lets you add your own HTML, CSS and JavaScript to WordPress posts and pages. The code editor in the block has syntax highlighting, themes and a live preview with a draggable panel.", 'advance-custom-html'),
     slug,
     version,
@@ -38,6 +79,9 @@ export const dashboardInfo = (info) => {
         list: [
           __("Fix: The editor border settings open on WordPress 6.6 and 6.7.", 'advance-custom-html'),
           __("Fix: The list of our other plugins opens again.", 'advance-custom-html'),
+          __("Fix: Blocks saved in Pro with PHP, Python or another Pro language can be edited again.", 'advance-custom-html'),
+          __("Fix: Saved colours, sizes, fonts and borders are checked more strictly in the editor.", 'advance-custom-html'),
+          __("Update: Emails about offers are a separate choice on the opt-in screen.", 'advance-custom-html'),
           __("Update: More texts can be translated, and the settings styles stay inside this block's own panels.", 'advance-custom-html'),
           __("Update: New picture on this page, and clearer names for the Pro demos.", 'advance-custom-html')
         ],
@@ -116,16 +160,7 @@ export const dashboardInfo = (info) => {
         list: [__("Update Modern Dashboard and Fixed Issues", 'advance-custom-html')],
       },
     ],
-    // Keep in step with bin/product-data.js.
-    proFeatures: [
-      __("Show the code to visitors with syntax highlighting", 'advance-custom-html'),
-      __("40+ editor themes", 'advance-custom-html'),
-      __("More languages: PHP, Python, Java, SQL and JSON", 'advance-custom-html'),
-      __("Copy button type, text and position", 'advance-custom-html'),
-      __("Tab size, Fold gutter, Highlight active line and code suggestion settings", 'advance-custom-html'),
-      __("Editor height and width", 'advance-custom-html'),
-      __("Run the code in a sandbox iframe with its own size", 'advance-custom-html')
-    ],
+    proFeatures,
   }
 }
 
@@ -137,35 +172,30 @@ export const demoInfo = {
       icon: "",
       title: __("Created a Design", 'advance-custom-html'),
       description: __("Created a Table Using Advance Custom HTML", 'advance-custom-html'),
-      type: "iframe",
       url: "https://bblockswp.com/demo/advance-custom-html/",
     },
     {
       icon: "",
       title: __("Code Snippets like GitHub (Pro)", 'advance-custom-html'),
       description: __("Display code snippets in GitHub(Dark) theme (Pro)", 'advance-custom-html'),
-      type: "iframe",
       url: "https://bblockswp.com/demo/display-code-snippets-in-githubdark/",
     },
     {
       icon: "",
       title: __("Code Snippets with Heading & Copy Button (Pro)", 'advance-custom-html'),
       description: __("Display code snippets with heading & copy button (Pro)", 'advance-custom-html'),
-      type: "iframe",
       url: "https://bblockswp.com/demo/display-code-snippets-with-heading-copy-button-pro/",
     },
     {
       icon: "",
       title: __("Python Code Snippets with Copy Button (Pro)", 'advance-custom-html'),
       description: __("Display some python code with copy button(Pro)", 'advance-custom-html'),
-      type: "iframe",
       url: "https://bblockswp.com/demo/display-some-python-code-snippets-with-copy-button-pro/",
     },
     {
       icon: "",
       title: __("Snippets with Copy Button at Bottom Right Position (Pro)", 'advance-custom-html'),
       description: __("Code snippets wit copy button text in Bottom Right position (Pro)", 'advance-custom-html'),
-      type: "iframe",
       url: "https://bblockswp.com/demo/code-snippets-with-heading-copy-button-text-in-bottom-right-position-pro/",
     },
   ]

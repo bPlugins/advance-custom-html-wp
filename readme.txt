@@ -1,4 +1,4 @@
-=== Advance Custom HTML - Add HTML, CSS and JavaScript with Live Preview ===
+=== Advance Custom HTML ===
 Contributors: bplugins, abuhayat, freemius, sojibislam9878
 Donate link: https://bplugins.gumroad.com/l/wpdonate
 Tags: block, code, custom HTML, code snippet, embed code
@@ -122,9 +122,11 @@ The block never contacts an outside server on your pages. Code that you add your
 = Usage data (bPlugins / Freemius), only if you opt in =
 After activation an administrator is asked whether to share usage data. No usage data is sent unless the administrator clicks "Allow & Continue"; "Skip" sends nothing.
 
-* When the administrator clicks "Allow & Continue", the form sends their name and email, the site URL, site title, admin URL and language, the WordPress, PHP, plugin and SDK versions and an anonymous site ID to Freemius (wp.freemius.com) to create the account.
+* When the administrator clicks "Allow & Continue", the form sends their name and email, the site URL, site title and language, an anonymous site ID, whether the site runs on localhost, the WordPress, PHP, plugin and SDK versions, the plugin's slug, ID and public key, that it is the free version and active, and the address of the opt-in page in wp-admin (with a security code, to bring them back) to Freemius (wp.freemius.com) to create the account. It also sends the sharing choices: basic site information on, the list of other plugins and themes off (this form never sends it).
+* Emails about offers are a separate choice: the form also sends whether the box "Also email me educational content and occasional offers" was ticked. It starts unticked.
 * Right after that, the plugin asks bPlugins (api.bplugins.com, which passes it to Freemius) for the new account details (name and email), using the keys Freemius returned, and saves them in the site's database.
 * After opting in, the plugin tells bPlugins (api.bplugins.com, which passes it to Freemius) when it is activated or deactivated and when the sharing permission changes. It sends the site URL, site title, language, the WordPress, PHP, plugin and SDK versions and an anonymous site ID.
+* If another active plugin has loaded the full Freemius SDK, that SDK's own opt-in screen is shown for this plugin instead. It also asks first and has a Skip button, but it can include the list of plugins and themes and emails about offers under its one Allow button, and it talks to Freemius directly.
 * To stop sharing, click "Opt Out" under Advance Custom HTML on the Plugins screen. Deleting the plugin removes the saved opt-in data.
 * Freemius: Terms https://freemius.com/terms/ and Privacy Policy https://freemius.com/privacy/
 * bPlugins: Terms https://bplugins.com/terms-of-service/ and Privacy Policy https://bplugins.com/privacy-policy/
@@ -143,7 +145,16 @@ The JavaScript and CSS in the `build` folder and in `vendor/freemius-lite/build`
 * Source for this release (2.1.5): https://github.com/bPlugins/advance-custom-html-wp/tree/v2.1.5
 * Repository: https://github.com/bPlugins/advance-custom-html-wp
 
-In the repository, the `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js` and `bin/drop-unused-css.js` are the build setup. `bin/product-data.js` refreshes the plans and prices shown on the Help & Demos page. The picture on its Welcome tab is our own drawing (`src/admin/images/advance-custom-html.svg`).
+Source of earlier releases:
+
+* 2.1.4: https://github.com/bPlugins/advance-custom-html-wp/tree/v2.1.4
+* 2.1.3: https://github.com/bPlugins/advance-custom-html-wp/tree/66d25b4ae654d45aeac8786aa271db637669187c
+* 2.1.2: https://github.com/bPlugins/advance-custom-html-wp/tree/b173bea0a471f6175f6ad7b4da40af24af2c67b1 (the compiled files are the same; the release has a newer readme.txt and a newer free / Pro check in advance-custom-html.php)
+* 2.1.1: https://github.com/bPlugins/advance-custom-html-wp/tree/654308cff92a0ce45f3c3b34273c359385a15f6c (the release has a newer readme.txt)
+* 2.1.0: https://github.com/bPlugins/advance-custom-html-wp/tree/a215cc4994435db20ce9982d348bf67130a8a1df
+* The repository starts with 2.1.0, so it does not hold the source of older releases.
+
+In the repository, the `src` folder holds the block, its editor settings and the Help & Demos page; `package.json`, `package-lock.json`, `webpack.config.js`, `babel.config.js`, `bin/drop-unused-css.js` and `bin/babel-prefix-classes.js` are the build setup. `bin/product-data.js` refreshes the prices shown on the Help & Demos page. The picture on its Welcome tab is our own drawing (`src/admin/images/advance-custom-html.svg`).
 
 To build the plugin yourself (Node.js 20 or newer):
 
@@ -166,12 +177,13 @@ The build is written to the `build` folder.
 * Purpose: the optional usage-data opt-in described under External services.
 
 = Other libraries =
-All are included in the compiled files and have the MIT license. The exact versions are in `package-lock.json`.
+All are included in the compiled files and have the MIT license, unless noted. The exact versions are in `package-lock.json`.
 
 * CodeMirror 6, with its Lezer parsers: the code editor in the block. https://github.com/codemirror/dev
 * React CodeMirror 4.25.16 and its Basic and Eclipse themes: connects CodeMirror to the block editor. https://github.com/uiwjs/react-codemirror
 * React Draggable 5.0.0: the movable preview. https://github.com/react-grid-layout/react-draggable
 * Immer 11.2.26: updates the block's settings. https://github.com/immerjs/immer
+* Icons: some are from Font Awesome Free (CC BY 4.0, https://fontawesome.com/license/free), and the copy icon is from Ionicons (MIT, https://github.com/ionic-team/ionicons).
 * React Router 7.18.8: the tabs on the Help & Demos page. https://github.com/remix-run/react-router
 
 
@@ -287,8 +299,11 @@ Please report security bugs found in the source code of the Advance Custom HTML 
 = 2.1.5 - 29 December 2026 =
 * **Fix:** The editor border settings open on WordPress 6.6 and 6.7.
 * **Fix:** The list of our other plugins on the Help & Demos page opens again.
-* **Fix:** The saved height of the code editor is checked before it is used.
-* **Update:** Freemius Lite 2.3.5: every value it saves after the opt-in is checked first.
+* **Fix:** Blocks saved in Pro with PHP, Python or another Pro language can be edited again.
+* **Fix:** Saved colours, sizes, fonts and borders are checked more strictly before the editor uses them.
+* **Fix:** Translated texts on the Help & Demos page are shown as plain text with simple formatting, never as raw HTML.
+* **Update:** Freemius Lite 2.3.5: every value it saves after the opt-in is checked first. Emails about offers are now a separate box that starts unticked.
+* **Update:** The class names and CSS variables of the settings and the Help & Demos page have this plugin's own prefix.
 * **Update:** The settings styles stay inside this block's own panels, and more texts can be translated.
 * **Update:** New picture on the Welcome tab, clearer names for the Pro demos, and a readme question about safety.
 

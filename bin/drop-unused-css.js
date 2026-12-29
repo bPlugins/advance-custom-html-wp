@@ -7,7 +7,9 @@
  * 1. removes the rules for component variants this plugin never renders (`selectors`, `keyframes`);
  * 2. ties the few general rules to this plugin's own panels and block (`scope`), so they can't touch
  *    the rest of the editor. The added part sits in :where(), which has no specificity: the rules win
- *    and lose against other CSS exactly as before.
+ *    and lose against other CSS exactly as before;
+ * 3. gives every class name without a prefix the prefix "achb-", and the CSS variables a name of their own, as
+ *    bin/babel-prefix-classes.js does in the JavaScript.
  *
  * Nothing else changes (the remaining CSS keeps its order and formatting).
  *
@@ -18,6 +20,7 @@
  * postcss comes with @wordpress/scripts (no extra dependency).
  */
 const postcss = require("postcss");
+const { prefixClass, prefixVariable } = require("./babel-prefix-classes");
 
 // This block's settings (the class on its tab panel in Settings.js). WordPress prints pop-ups at the end of the
 // page, outside that panel, so they are matched by "this block's settings are open".
@@ -40,7 +43,9 @@ const RULES = {
       /\.bPlNotice\.(info|success|warning|danger)\b/, // Every notice is status "premium".
       /\.(addItem|bplItemTitle|itemAction|helpTooltip|helpItem|rateUs)\b/, // Repeater items and help panels.
       /\.components-datetime\b/, // No date settings.
+      /\.components-(radio-control|checkbox-control|custom-gradient-picker|form-token-field)/, // No such controls.
       /\.flex[1-6]\b/,
+      /\.bPlTabPanel\.(mini|small)\b/, // The settings tabs have the normal size.
       /\.bPlAutoTab\b/, // Not used by the settings tabs.
       /^\.bPlToolbar \.dashicon$/, // The toolbar has text buttons.
     ],
@@ -54,7 +59,7 @@ const RULES = {
       [/^\.bPl/, (s) => `${OPEN} ${s}`], // Pop-ups and the controls they share with the panels.
     ],
     needs: ["achb-settings"],
-    tokens: ["bPlAutoTab", "bPlBlockIcon", "bPlNowEditing", "bPlInspectorInfo", "bPlCustomPopover", "bPlColorPopover", 'status:"info"', 'status:"success"', 'status:"warning"', 'status:"danger"', "addItem", "bplItemTitle", "itemAction", "helpTooltip", "helpItem", "rateUs"],
+    tokens: ["bPlAutoTab", "bPlBlockIcon", "bPlNowEditing", "bPlInspectorInfo", "bPlCustomPopover", "bPlColorPopover", 'status:"info"', 'status:"success"', 'status:"warning"', 'status:"danger"', "addItem", "bplItemTitle", "itemAction", "helpTooltip", "helpItem", "rateUs", "RadioControl", "CheckboxControl", "GradientPicker", "FormTokenField"],
   },
   // Help & Demos page (build/admin-dashboard.js).
   "admin-dashboard.css": {
@@ -74,13 +79,16 @@ const RULES = {
       /\.bPlDashboardButtons\b/,
       /\.bPlDashboardContainer\b/,
       /\.planBadge\.isPro\b/,
+      /\.videoBtn\b/, // Getting Started has no video link.
+      /\.changelogBadge\b/, // Plain release notes; every release is "new" or "update".
+      /\.changelog\.(fix|fixing|improve|improvement|security|default)\b/,
       /\.bPlButton[^\s,]*\.variant-(secondary|danger)\b/, // Every button is primary.
       /\.bPlButton[^\s,]*\.(white|outline)\b/,
       /\.bPlButton[^\s,]*\.size-\w+/,
     ],
-    keyframes: ["bPlVideoFadeIn", "bPlVideoPop", "bplPricingSpin", "bplFeatureCompareSpin"],
+    keyframes: ["bPlVideoBtnSlideInRight", "bPlVideoBtnSlideInLeft", "bPlVideoFadeIn", "bPlVideoPop", "bplPricingSpin", "bplFeatureCompareSpin"],
     scope: [],
-    tokens: ["bPlVideoModal", "closeModal", "pricingLicenseSwitcher", "pricingLicenseBtn", "pricingMultiPlanFeatures", "pricingFeatureCheck", "bPlDashboardPricingLoading", "pricingLoadingSpinner", "bPlDashboardFeatureCompareLoading", "fcSpinner", "bPlDashboardDemosGallery", '"actions"', "bPlDashboardButtons", "bPlDashboardContainer", "planBadge isPro", 'variant:"', 'size:"', '"white"', '"outline"'],
+    tokens: ["bPlVideoModal", "closeModal", "pricingLicenseSwitcher", "pricingLicenseBtn", "pricingMultiPlanFeatures", "pricingFeatureCheck", "bPlDashboardPricingLoading", "pricingLoadingSpinner", "bPlDashboardFeatureCompareLoading", "fcSpinner", "bPlDashboardDemosGallery", 'achb-actions"', "bPlDashboardButtons", "bPlDashboardContainer", "achb-planBadge achb-isPro", 'variant:"', 'size:"', "achb-white", "achb-outline", "videoBtn", "changelogBadge"],
   },
 };
 
@@ -111,6 +119,18 @@ function clean(css, { selectors, keyframes, scope }) {
     }
   });
 
+  root.walkRules((rule) => {
+    if (/\./.test(rule.selector)) {
+      rule.selector = rule.selector.replace(/\.([A-Za-z_][\w-]*)/g, (m, name) => `.${prefixClass(name)}`);
+    }
+  });
+  root.walkDecls((decl) => {
+    decl.prop = prefixVariable(decl.prop);
+    if (decl.value.includes("var(--")) {
+      decl.value = decl.value.replace(/--[\w-]+/g, prefixVariable);
+    }
+  });
+
   let again = true;
   while (again) {
     again = false;
@@ -124,6 +144,13 @@ function clean(css, { selectors, keyframes, scope }) {
 
   return { css: root.toString(), removed };
 }
+
+// The class names a stylesheet uses, without WordPress's own.
+const classNames = (css) => {
+  const names = new Set();
+  postcss.parse(css).walkRules((rule) => (rule.selector.match(/\.achb-[\w-]*/g) || []).forEach((name) => names.add(name.slice(1))));
+  return [...names];
+};
 
 class DropUnusedCss {
   apply(compiler) {
@@ -156,6 +183,14 @@ if (require.main === module && process.argv.includes("--check")) {
   let bad = 0;
   Object.entries(RULES).forEach(([file, { tokens, needs = [] }]) => {
     const js = fs.readFileSync(path.join(__dirname, "..", "build", file.replace(/\.css$/, ".js")), "utf8");
+    // A class of the stylesheet that the JS doesn't set. "status-", "fcPlan" and the notice status are completed at runtime.
+    classNames(fs.readFileSync(path.join(__dirname, "..", "build", file), "utf8"))
+      .map((name) => name.replace(/^(achb-(?:variant|status)-|achb-fcPlan(?=Pro|Free)|achb-(?=premium$)).*/, "$1"))
+      .filter((name) => !js.includes(name))
+      .forEach((name) => {
+        console.log(`${file}: ".${name}" is not set by the JS`);
+        bad++;
+      });
     needs
       .filter((t) => !js.includes(t))
       .forEach((t) => {

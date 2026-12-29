@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-28T10:59:39+00:00\n"
+"POT-Creation-Date: 2026-12-29T03:14:35+00:00\n"
 "Project-Id-Version: Advance Custom HTML 2.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advance-custom-html\n"
 "X-Domain: advance-custom-html\n"
@@ -80,43 +80,6 @@ msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/admin-dashboard.js:2
-msgid "Getting Started"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-#, js-format
-msgid "Read the %s Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Read the Full Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Browse guides, settings reference, and examples for every feature."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Read Documentation →"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Watch Tutorial (opens in a new tab)"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Watch Tutorial"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Release Notes(Changelog)..."
-msgstr ""
-
-#: build/admin-dashboard.js:2
 msgid "Need any Assistance?"
 msgstr ""
 
@@ -162,6 +125,30 @@ msgstr ""
 
 #: build/admin-dashboard.js:2
 msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Release Notes(Changelog)..."
 msgstr ""
 
 #: build/admin-dashboard.js:2
@@ -668,7 +655,76 @@ msgid "Feature Comparison"
 msgstr ""
 
 #: build/admin-dashboard.js:2
-msgid "Advance Custom HTML - Add HTML, CSS and JavaScript with Live Preview"
+msgid "Run your own HTML, CSS and JavaScript on the page"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Edit code and preview output together"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Live Output Preview"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Autocomplete suggestions"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Draggable Preview Panel"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+#: build/block/index.js:1
+msgid "Editor Font Size"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "4 editor themes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Line numbers and word wrap in the editor"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Title bar and copy button in the editor"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fully responsive"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Lightweight and fast"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Show the code to visitors with syntax highlighting"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "40+ editor themes"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "More languages: PHP, Python, Java, SQL and JSON"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Copy button type, text and position"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Tab size, Fold gutter, Highlight active line and code suggestion settings"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Editor height and width"
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Run the code in a sandbox iframe with its own size"
 msgstr ""
 
 #: build/admin-dashboard.js:2
@@ -681,6 +737,18 @@ msgstr ""
 
 #: build/admin-dashboard.js:2
 msgid "Fix: The list of our other plugins opens again."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: Blocks saved in Pro with PHP, Python or another Pro language can be edited again."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Fix: Saved colours, sizes, fonts and borders are checked more strictly in the editor."
+msgstr ""
+
+#: build/admin-dashboard.js:2
+msgid "Update: Emails about offers are a separate choice on the opt-in screen."
 msgstr ""
 
 #: build/admin-dashboard.js:2
@@ -781,34 +849,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:2
 msgid "Update Modern Dashboard and Fixed Issues"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Show the code to visitors with syntax highlighting"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "40+ editor themes"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "More languages: PHP, Python, Java, SQL and JSON"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Copy button type, text and position"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Tab size, Fold gutter, Highlight active line and code suggestion settings"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Editor height and width"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Run the code in a sandbox iframe with its own size"
 msgstr ""
 
 #: build/admin-dashboard.js:2
@@ -945,10 +985,6 @@ msgstr ""
 
 #: build/block/index.js:1
 msgid "Editor Preferences"
-msgstr ""
-
-#: build/block/index.js:1
-msgid "Editor Font Size"
 msgstr ""
 
 #: build/block/index.js:1
@@ -1329,6 +1365,14 @@ msgstr ""
 
 #: build/block/index.js:1
 msgid "Color:"
+msgstr ""
+
+#: build/block/index.js:1
+msgid "White"
+msgstr ""
+
+#: build/block/index.js:1
+msgid "Black"
 msgstr ""
 
 #: build/block/index.js:1

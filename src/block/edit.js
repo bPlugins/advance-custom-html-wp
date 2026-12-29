@@ -73,7 +73,8 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
   };
 
   const extensions = [
-    languageExtensionsMap[language],
+    // A block saved in Pro can have a language this version doesn't know: its code is shown without colours.
+    languageExtensionsMap[language] || [],
     wrapEnabled ? EditorView.lineWrapping : [],
   ];
 
@@ -181,14 +182,14 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
             {__("Preview", "advance-custom-html")}
           </ToolbarButton>
           <ToolbarButton
-            label={__("Preview", "advance-custom-html")}
+            label={__("HTML", "advance-custom-html")}
             onClick={() => setMode("html")}
             isPressed={mode === "html"}
           >
             {__("HTML", "advance-custom-html")}
           </ToolbarButton>
           <ToolbarButton
-            label={__("Preview", "advance-custom-html")}
+            label={__("HTML with Preview", "advance-custom-html")}
             onClick={() => setMode("preview_html")}
             isPressed={mode === "preview_html"}
           >

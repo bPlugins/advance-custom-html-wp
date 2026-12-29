@@ -11,14 +11,40 @@ export const cssId = (value) => String(value ?? '').replace(/[^A-Za-z0-9_-]/g, '
 // A number, as a number or as numeric text.
 const cssNumber = (value) => (['number', 'string'].includes(typeof value) && '' !== value && Number.isFinite(Number(value)) ? String(value) : '');
 
-// A colour or a border part: no quotes, and every bracket closed, so it can't run into the next rule.
+// Brackets that close in the right order, no quote and no comment: the value can't run into the next rule.
+const isClosed = (value) => {
+  const open = [];
+  for (const char of value) {
+    if ("(" === char || "[" === char) {
+      open.push(char);
+    } else if ((")" === char && "(" !== open.pop()) || ("]" === char && "[" !== open.pop())) {
+      return false;
+    }
+  }
+  return !open.length && !/["']|\/\*|\*\//.test(value);
+};
+
+// A colour, a size or a border part.
 export const cssValue = (value) => {
   const clean = sanitizeCSSValue(value);
-  const open = (clean.match(/\(/g) || []).length;
-  const closed = (clean.match(/\)/g) || []).length;
 
-  return /["']/.test(clean) || open !== closed ? '' : clean;
+  return isClosed(clean) ? clean : '';
 };
+
+// The same check for the parts of an object: numbers stay numbers, a bad text is left out, and a text is always passed
+// on in its cleaned form (the saved one could hide an address behind CSS escapes).
+const cssParts = (parts) => Object.fromEntries(Object.entries(parts ?? {}).map(([key, value]) => {
+  if (value && 'object' === typeof value) {
+    return [key, cssParts(value)];
+  }
+  return [key, value && 'string' === typeof value ? cssValue(value) || undefined : value];
+}));
+
+// Font settings. The font name is printed between quotes, and getTypoCSS() removes any quote in it.
+const cssTypo = (typo) => (typo ? { ...cssParts(typo), fontFamily: typo.fontFamily } : typo);
+
+// The border for the border setting: its colour button prints the colour as a background.
+export const cssBorderValue = (border) => (border && 'object' === typeof border ? cssParts(border) : border);
 
 const cssBorder = (border) => `${cssValue(border?.width)} ${cssValue(border?.style)} ${cssValue(border?.color)}`;
 
@@ -28,7 +54,8 @@ const Styles = ({ attributes }) => {
   const borderRadius = cssNumber(mainEditor.borderRadius);
   const border = cssBorder(mainEditor.border);
   const { displayHeading, displayCopyButton } = options;
-  const { titleTypo } = headingStyles;
+  const titleTypo = cssTypo(headingStyles.titleTypo);
+  const btnTypo = cssTypo(btnStyle.typo);
 
   const mainWrapper = `#achb-wrapper-${cssId(uniqueId)}`;
   const codeEditor = `${mainWrapper} .achb-code-editor`;
@@ -45,12 +72,12 @@ const Styles = ({ attributes }) => {
           ${getTypoCSS("", titleTypo)?.googleFontLink}
   	      ${getTypoCSS(`${heading} p`, titleTypo)?.styles}
 
-		      ${getTypoCSS("", btnStyle.typo)?.googleFontLink}
-  	      ${getTypoCSS(`${copyBtn}`, btnStyle.typo)?.styles}
+		      ${getTypoCSS("", btnTypo)?.googleFontLink}
+  	      ${getTypoCSS(`${copyBtn}`, btnTypo)?.styles}
 
 
           ${mainWrapper} {
-            ${isValidCSS("width", width)}
+            ${isValidCSS("width", cssValue(width))}
             ${alignment === 'center' ? 'margin: 0 auto;' : ''}
             ${alignment === 'left' ? 'margin-left: 0; margin-right: auto;' : ''}
             ${alignment === 'right' ? 'margin-left: auto; margin-right: 0;' : ''}
@@ -77,7 +104,7 @@ const Styles = ({ attributes }) => {
 
           ${copyBtnIcon} {
             cursor: pointer;
-            ${isValidCSS("color", btnStyle.copyBtnIconColor)}
+            ${isValidCSS("color", cssValue(btnStyle.copyBtnIconColor))}
             font-size: ${cssNumber(btnStyle.copyBtnIconSize)}px;
             position: ${displayHeading ? "static" : "absolute"};
             ${copyBtnPosition === "topright" && !displayHeading ? "top: 20px; right: 20px" : "bottom: 20px; right: 20px"};

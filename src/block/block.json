@@ -90,7 +90,6 @@
         "tabSize": 2,
         "displayCodeToFrontend": false,
         "displayHeading": false,
-        "displayCopyBtn": false,
         "setEmbededContentHeightWidht": false,
         "isRenderViaIframe": false
       }
@@ -114,7 +113,7 @@
   },
   "example": {
     "attributes": {
-      "HTML": "<h3>write code on advanced code editor</h3>"
+      "HTML": "<h3>Hello</h3>\n<p>Write your HTML, CSS and JavaScript here.</p>"
     }
   },
   "editorScript": "file:./index.js",
